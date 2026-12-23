@@ -44,7 +44,7 @@ export function HowItWorks() {
   };
 
   return (
-    <section id="how-it-works" className="border-b border-ink/10 bg-sheet">
+    <section id="how-it-works" className="bg-sheet">
       <div className="mx-auto grid max-w-7xl gap-10 px-6 py-24 sm:px-8 lg:grid-cols-12 lg:gap-12 lg:py-28">
         <div className="flex flex-col lg:col-span-5">
           <Reveal>
@@ -64,7 +64,7 @@ export function HowItWorks() {
             aria-label="How Loop works"
             aria-orientation="vertical"
             onKeyDown={onKeyDown}
-            className="mt-10 grid grid-cols-4 gap-x-2 lg:mt-auto lg:grid-cols-1 lg:pt-12"
+            className="mt-8 flex justify-between gap-x-2 lg:mt-auto lg:grid lg:grid-cols-1 lg:pt-12"
           >
             {how.steps.map((item, i) => {
               const selected = i === active;
@@ -81,46 +81,32 @@ export function HowItWorks() {
                   aria-controls="step-panel"
                   tabIndex={selected ? 0 : -1}
                   onClick={() => choose(i)}
-                  className="group relative border-t border-ink/12 pt-4 pb-2 text-left lg:py-5"
+                  className="group relative py-2 text-left lg:py-3.5"
                 >
-                  {/* The top rule fills while this step is on stage. */}
-                  {selected && (
+                  {/* Nothing to see: this times the step, and pauses with the pointer or off screen. */}
+                  {selected && autoplay && (
                     <span
-                      key={autoplay ? "auto" : "static"}
-                      className={`absolute -top-px left-0 h-px w-full bg-ink ${autoplay ? "step-progress" : ""}`}
-                      style={
-                        autoplay
-                          ? {
-                              animationDuration: `${STEP_SECONDS}s`,
-                              animationPlayState: inView && !hovering ? "running" : "paused",
-                            }
-                          : undefined
-                      }
+                      aria-hidden="true"
+                      className="step-timer absolute"
+                      style={{
+                        animationDuration: `${STEP_SECONDS}s`,
+                        animationPlayState: inView && !hovering ? "running" : "paused",
+                      }}
                       onAnimationEnd={() => setActive((current) => (current + 1) % how.steps.length)}
                     />
                   )}
 
-                  <span className="flex flex-col gap-1 lg:flex-row lg:items-center lg:gap-3">
-                    <span
-                      className={`label transition-colors duration-300 ${selected ? "text-iris-deep" : "text-ink-3"}`}
-                    >
-                      0{i + 1}
-                    </span>
-                    <span
-                      className={`label transition-colors duration-300 ${selected ? "text-ink" : "text-ink-3 group-hover:text-ink"}`}
-                    >
-                      {item.stage}
-                    </span>
-                    {item.tag && (
-                      <span className="label hidden rounded-full border border-ink/15 px-2 py-0.5 text-ink-3 lg:inline">
-                        {item.tag}
-                      </span>
-                    )}
+                  <span
+                    className={`text-[15px] font-medium transition-colors duration-300 lg:hidden ${
+                      selected ? "text-ink underline decoration-iris decoration-2 underline-offset-8" : "text-ink-3"
+                    }`}
+                  >
+                    {item.stage}
                   </span>
 
                   <span className="hidden lg:block">
                     <span
-                      className={`mt-3 block font-serif text-[1.75rem] leading-tight tracking-[-0.015em] transition-colors duration-300 ${
+                      className={`block font-serif text-[2rem] leading-tight tracking-[-0.015em] transition-colors duration-300 ${
                         selected ? "text-ink" : "text-ink-3 group-hover:text-ink"
                       }`}
                     >
@@ -180,14 +166,7 @@ export function HowItWorks() {
 
           {/* On small screens the step copy sits under the stage. */}
           <div className="mt-6 lg:hidden">
-            <p className="font-serif text-2xl tracking-[-0.015em]">
-              {step.title}
-              {step.tag && (
-                <span className="label ml-3 rounded-full border border-ink/15 px-2 py-0.5 align-middle text-ink-3">
-                  {step.tag}
-                </span>
-              )}
-            </p>
+            <p className="font-serif text-2xl tracking-[-0.015em]">{step.title}</p>
             <p className="mt-2 leading-relaxed text-ink-2">{step.body}</p>
           </div>
         </div>

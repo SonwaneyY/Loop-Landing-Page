@@ -1,7 +1,7 @@
 import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import { AnimatePresence, motion, useInView } from "motion/react";
 import night from "../../assets/night.webp";
-import { WAITLIST_ENDPOINT, cost, waitlist } from "../content";
+import { WAITLIST_ENDPOINT, waitlist } from "../content";
 import { Arrow, EASE, Ring, StatusRing, useRingProgress } from "./primitives";
 
 const fieldBase =
@@ -21,9 +21,9 @@ function Field({
 }) {
   return (
     <div>
-      <label htmlFor={id} className="label flex items-center gap-2 text-haze">
+      <label htmlFor={id} className="flex items-center gap-2 text-sm text-mist/90">
         {label}
-        {optional && <span className="tracking-normal normal-case text-haze/75">optional</span>}
+        {optional && <span className="text-haze">optional</span>}
       </label>
       {children}
     </div>
@@ -78,7 +78,7 @@ function Select({
 
 type Status = "idle" | "sending" | "sent" | "error";
 
-/** The closing fold. The loop left open in the stat fold closes here. */
+/** The closing fold. The loop left open at 61% in the stat fold closes here. */
 export function Waitlist({ plan, onPlanChange }: { plan: string; onPlanChange: (plan: string) => void }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -89,7 +89,7 @@ export function Waitlist({ plan, onPlanChange }: { plan: string; onPlanChange: (
 
   const ringRef = useRef<HTMLDivElement>(null);
   const inView = useInView(ringRef, { once: true, margin: "0px 0px -30% 0px" });
-  const progress = useRingProgress(1, inView, cost.primary.value / 100);
+  const progress = useRingProgress(1, inView, 0.61);
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
@@ -244,8 +244,6 @@ export function Waitlist({ plan, onPlanChange }: { plan: string; onPlanChange: (
                       {waitlist.error}
                     </p>
                   )}
-
-                  <p className="mt-5 text-sm text-haze/80">{waitlist.note}</p>
                 </div>
               </motion.form>
             )}

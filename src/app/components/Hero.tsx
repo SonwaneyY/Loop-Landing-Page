@@ -4,7 +4,7 @@ import dawn from "../../assets/dawn.webp";
 import dawnTall from "../../assets/dawn-tall.webp";
 import { hero, letter } from "../content";
 import { Arrow, EASE, StatusRing } from "./primitives";
-import { LETTER_LENGTH, LetterBody, LetterHeader } from "./Letter";
+import { LETTER_LENGTH, LetterBody } from "./Letter";
 
 type Mode = "without" | "with";
 
@@ -73,7 +73,7 @@ function Landscape({ mode }: { mode: Mode }) {
   );
 
   return (
-    <div aria-hidden="true" className="absolute inset-0">
+    <div aria-hidden="true" className="absolute inset-x-0 top-0 bottom-16">
       {layer("brightness-[1.04] contrast-[0.86] grayscale")}
       <div
         className={`absolute inset-0 transition-[clip-path] duration-[1800ms] ease-loop motion-reduce:transition-none ${
@@ -86,7 +86,8 @@ function Landscape({ mode }: { mode: Mode }) {
       </div>
       {/* Keeps the headline and the integration names legible over the paint. */}
       <div className="absolute inset-0 hidden bg-[radial-gradient(48%_52%_at_24%_46%,rgb(250_246_240/0.75),transparent)] lg:block" />
-      <div className="absolute inset-x-0 bottom-0 h-32 bg-linear-to-t from-night/80 to-transparent" />
+      {/* The meadow sinks into night, which is where the next fold begins. */}
+      <div className="absolute inset-x-0 -bottom-px h-[24%] bg-linear-to-t from-night via-night/60 to-transparent" />
     </div>
   );
 }
@@ -131,9 +132,7 @@ function HeroLetter({ mode, typed, day, select }: ReturnType<typeof useLetterSto
         />
 
         <div className="sheet relative overflow-hidden">
-          <LetterHeader className="border-b border-ink/8 px-6 py-5 sm:px-8" />
-
-          <div className="relative px-6 py-6 sm:px-8 sm:py-7">
+          <div className="relative px-6 pt-7 pb-6 sm:px-9 sm:pt-9">
             <LetterBody
               typed={typed}
               className={`text-[1.0625rem] leading-[1.55] transition-opacity duration-300 ${
@@ -157,31 +156,22 @@ function HeroLetter({ mode, typed, day, select }: ReturnType<typeof useLetterSto
                   >
                     Day {day}
                   </p>
-                  <p className="text-[15px] text-ink-3">Still no reply.</p>
+                  <p className="text-lg text-ember">{letter.silentStatus}</p>
                 </motion.div>
               )}
             </AnimatePresence>
           </div>
 
-          <div className="flex min-h-12 items-center gap-2.5 border-t border-ink/8 px-6 py-3 text-[13px] sm:px-8">
-            {mode === "without" ? (
-              <>
-                <StatusRing closed={false} className="text-ember" />
-                <span className="text-ember">{letter.silentStatus}</span>
-              </>
-            ) : (
-              <motion.div
-                className="flex flex-wrap items-center gap-x-2.5 gap-y-1"
-                initial={false}
-                animate={{ opacity: sent ? 1 : 0.35 }}
-                transition={{ duration: 0.5 }}
-              >
-                <StatusRing closed={sent} className="text-iris" />
-                <span className="text-ink">{letter.sentStatus}</span>
-                <span className="text-ink-3">{letter.loggedStatus}</span>
-              </motion.div>
-            )}
-          </div>
+          <motion.p
+            aria-hidden={!sent}
+            className="flex items-center gap-2.5 px-6 pb-7 text-sm text-ink-2 sm:px-9 sm:pb-8"
+            initial={false}
+            animate={{ opacity: sent ? 1 : 0 }}
+            transition={{ duration: 0.5 }}
+          >
+            <StatusRing closed className="text-iris" />
+            {letter.sentStatus}
+          </motion.p>
         </div>
       </div>
     </div>
@@ -193,13 +183,13 @@ export function Hero() {
   const story = useLetterStory();
 
   return (
-    <section id="top" className="p-2 sm:p-2.5">
-      <div className="relative isolate flex min-h-[calc(100svh-1.25rem)] flex-col overflow-hidden rounded-[1.5rem]">
+    <section id="top" className="relative isolate overflow-hidden bg-night">
+      <div className="flex min-h-svh flex-col">
         <div className="absolute inset-0 -z-10">
           <Landscape mode={story.mode} />
         </div>
 
-        <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col px-5 pt-24 pb-6 sm:px-8 sm:pt-28">
+        <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col px-6 pt-24 pb-8 sm:px-8 sm:pt-28">
           <div className="grid flex-1 items-center gap-10 lg:grid-cols-12 lg:gap-8">
             <div className="lg:col-span-7">
               <h1 aria-label={hero.headline} className="display max-w-[11em] text-[clamp(2.75rem,5.6vw,5.25rem)]">
@@ -229,17 +219,17 @@ export function Hero() {
               >
                 <p className="mt-7 max-w-[32rem] text-lg leading-relaxed text-ink sm:text-[1.1875rem]">{hero.body}</p>
 
-                <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+                <div className="mt-9 flex flex-wrap items-center gap-2 sm:gap-3">
                   <a
                     href="#waitlist"
-                    className="group inline-flex items-center gap-2.5 rounded-full bg-ink py-3.5 pr-5 pl-6 text-[15px] font-medium text-paper transition-colors duration-200 hover:bg-iris-deep"
+                    className="group inline-flex items-center gap-2.5 rounded-full bg-ink py-3.5 pr-4 pl-5 text-[15px] sm:pr-5 sm:pl-6 font-medium text-paper transition-colors duration-200 hover:bg-iris-deep"
                   >
                     {hero.primaryCta}
                     <Arrow className="transition-transform duration-300 ease-loop group-hover:translate-x-1" />
                   </a>
                   <a
                     href="#how-it-works"
-                    className="text-[15px] font-medium text-ink underline decoration-ink/35 decoration-1 underline-offset-[6px] transition-colors duration-200 hover:decoration-ink"
+                    className="rounded-full bg-sheet/70 px-4.5 py-3.5 sm:px-6 text-[15px] font-medium text-ink backdrop-blur-md transition-colors duration-200 hover:bg-sheet"
                   >
                     {hero.secondaryCta}
                   </a>
@@ -258,7 +248,7 @@ export function Hero() {
           </div>
 
           <motion.div
-            className="mt-14 flex flex-col gap-x-8 gap-y-3 text-paper sm:flex-row sm:items-center"
+            className="mt-20 flex flex-col gap-x-8 gap-y-3 text-paper sm:flex-row sm:items-center"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 1, delay: 1 }}

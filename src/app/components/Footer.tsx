@@ -18,7 +18,7 @@ export function Footer() {
             ))}
           </nav>
         </div>
-        <p className="label pb-10 text-haze/75">{footer.copyright}</p>
+        <p className="pb-10 text-sm text-haze">{footer.copyright}</p>
       </div>
     </footer>
   );

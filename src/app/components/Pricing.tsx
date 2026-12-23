@@ -4,7 +4,7 @@ import { Arrow, Check, Reveal } from "./primitives";
 /** Three plans on one sheet. Choosing one carries it into the waitlist form. */
 export function Pricing({ onChoose }: { onChoose: (plan: string) => void }) {
   return (
-    <section id="pricing" className="bg-sheet">
+    <section id="pricing">
       <div className="mx-auto max-w-7xl px-6 py-24 sm:px-8 lg:py-32">
         <Reveal className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
@@ -32,14 +32,16 @@ export function Pricing({ onChoose }: { onChoose: (plan: string) => void }) {
                   featured ? "bg-night text-mist" : "bg-sheet"
                 }`}
               >
-                <div className="flex h-7 items-center justify-between">
-                  <h3 className={`label ${featured ? "text-iris-bright" : "text-ink-2"}`}>{tier.name}</h3>
+                <div className="flex h-8 items-center justify-between">
+                  <h3 className="font-serif text-[1.75rem] leading-none tracking-[-0.015em]">{tier.name}</h3>
                   {tier.badge && (
-                    <span className="label rounded-full bg-iris px-2.5 py-1 text-white">{tier.badge}</span>
+                    <span className="rounded-full bg-iris-deep px-3 py-1 text-[13px] font-medium text-white">
+                      {tier.badge}
+                    </span>
                   )}
                 </div>
 
-                <p className="mt-8 flex items-baseline gap-2">
+                <p className="mt-7 flex items-baseline gap-2">
                   <span className="display text-[4.25rem] leading-none" style={{ fontVariantNumeric: "lining-nums" }}>
                     ${tier.price}
                   </span>

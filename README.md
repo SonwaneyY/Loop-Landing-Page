@@ -27,10 +27,11 @@ Each fold has one job and one visual focus.
 | Fold | Focus |
 |------|-------|
 | Hero | A blank page ("Day 21, still no reply") that becomes the letter Loop writes. Toggle between *Without Loop* and *With Loop*; the painting behind it turns from grey to dawn. |
-| The cost of silence | 61%, drawn as a loop that never closes, with two supporting figures |
-| Voices | One research quote at a time |
+| The cost of silence | A short story told on scroll: 61%, then 72%, then $5.4M |
+| Voices | One research quote at a time, beside a painted, faceless portrait |
 | How it works | Four steps on a single stage: setup, scorecard, reply, thread. Plays through on its own, or pick a step. |
-| Compliance by design | "Fully compliant by design." plus the handoff line and four guarantees |
+| Handoff | One line from interview to closed thread, crossing from your team to Loop |
+| Compliance | "Fully compliant by design." and four cards |
 | Pricing | Three plans. Choosing one pre-fills the waitlist form. |
 | Waitlist | The loop closes. Form posts to Formspree. |
 
@@ -43,7 +44,7 @@ Each fold has one job and one visual focus.
 | Framework | React 18 + Vite |
 | Styles | Tailwind CSS v4, design tokens in `src/styles/index.css` |
 | Motion | `motion` (respects `prefers-reduced-motion`) |
-| Type | Newsreader (display, letters), Geist (interface), Geist Mono (labels), self-hosted via Fontsource |
+| Type | Newsreader (display, letters), Geist (interface), self-hosted via Fontsource |
 | Form | Formspree |
 
 ### Where things live

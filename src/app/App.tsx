@@ -5,6 +5,7 @@ import { Hero } from "./components/Hero";
 import { Cost } from "./components/Cost";
 import { Voices } from "./components/Voices";
 import { HowItWorks } from "./components/HowItWorks";
+import { Handoff } from "./components/Handoff";
 import { Principles } from "./components/Principles";
 import { Pricing } from "./components/Pricing";
 import { Waitlist } from "./components/Waitlist";
@@ -28,6 +29,7 @@ export default function App() {
         <Cost />
         <Voices />
         <HowItWorks />
+        <Handoff />
         <Principles />
         <Pricing onChoose={setPlan} />
         <Waitlist plan={plan} onPlanChange={setPlan} />

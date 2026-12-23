@@ -1,15 +1,18 @@
-"""Paints the landing page artwork: an original brush-stroke landscape.
+"""Paints the landing page artwork: original brush-stroke landscapes and faceless portraits.
 
-    python3 scripts/paint-art.py        # needs numpy and Pillow
+    python3 scripts/paint-art.py                # everything; needs numpy and Pillow
+    python3 scripts/paint-art.py portrait-1     # only the pieces named
 
-Writes src/assets/{dawn,dawn-tall,night}.webp. Output is deterministic.
+Writes src/assets/{dawn,dawn-tall,night,portrait-1,portrait-2}.webp. Output is deterministic.
 """
 
+import sys
 from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw
 
+ONLY = set(sys.argv[1:])
 OUT = Path(__file__).resolve().parent.parent / "src" / "assets"
 SCALE = 1.25  # paint large, then downsample for clean edges
 
@@ -97,15 +100,18 @@ def scene(rng, width, height, palette, sun_at, horizon, calm):
     return np.clip(image, 0, 255), angle.astype(np.float32), np.clip(detail, 0, 1), meadow
 
 
-def paint(rng, base, angle, detail):
+# (spacing, width, length, minimum detail, opacity)
+LANDSCAPE = [(30, 34, 120, 0.0, 215), (17, 17, 66, 0.0, 190), (11, 8, 34, 0.3, 200)]
+PORTRAIT = [(24, 28, 90, 0.0, 215), (13, 14, 48, 0.0, 200), (8, 8, 28, 0.3, 215)]
+
+
+def paint(rng, base, angle, detail, passes=LANDSCAPE):
     height, width, _ = base.shape
     canvas = Image.fromarray(base.astype(np.uint8))
     relief = Image.new("L", (width, height), 128)
     draw = ImageDraw.Draw(canvas, "RGBA")
     raised = ImageDraw.Draw(relief)
 
-    # (spacing, width, length, minimum detail, opacity)
-    passes = [(30, 34, 120, 0.0, 215), (17, 17, 66, 0.0, 190), (11, 8, 34, 0.3, 200)]
     for spacing, brush, length, needs, alpha in passes:
         xs, ys = np.meshgrid(np.arange(0, width, spacing), np.arange(0, height, spacing))
         points = np.stack([xs.ravel(), ys.ravel()], axis=1) + rng.uniform(-spacing, spacing, (xs.size, 2))
@@ -234,12 +240,62 @@ NIGHT = {
 
 
 def render(name, size, palette, seed, sun_at, horizon, calm, flowers, quality=80):
+    if ONLY and name not in ONLY:
+        return
     rng = np.random.default_rng(seed)
     width, height = int(size[0] * SCALE), int(size[1] * SCALE)
     base, angle, detail, meadow = scene(rng, width, height, palette, sun_at, horizon, calm)
     canvas, relief = paint(rng, base, angle, detail)
     dabs(rng, canvas, meadow, *flowers)
     finish(rng, canvas, relief, size, OUT / f"{name}.webp", quality)
+
+
+def portrait(name, seed, sky, skin, hair, cloth, long_hair):
+    """A head and shoulders with no face: a person, kept anonymous."""
+    if ONLY and name not in ONLY:
+        return
+    rng = np.random.default_rng(seed)
+    side = 1200
+    yy, xx = np.mgrid[0:side, 0:side].astype(np.float32) / side
+    wobble = (noise(rng, side, side, 7, 7) - 0.5) * 0.035
+
+    def oval(cx, cy, rx, ry, soft=0.02):
+        reach = np.hypot((xx - cx) / rx, (yy - cy) / ry) + wobble
+        return smooth(1 + soft, 1 - soft, reach), np.arctan2((yy - cy) / ry**2, (xx - cx) / rx**2) + np.pi / 2
+
+    image = ramp(yy + (xx - 0.5) * 0.15, sky)
+    angle = (noise(rng, side, side, 3, 3) - 0.5) * 1.8
+    detail = np.zeros((side, side), dtype=np.float32)
+
+    def lay(shape, tones, flow, lit_from=0.5):
+        """Shade from the shadow side (left) to the lit side (right)."""
+        nonlocal image, angle, detail
+        light = smooth(lit_from - 0.16, lit_from + 0.16, xx + (yy - 0.45) * -0.25 + wobble * 2)
+        colour = mix(np.ones_like(image) * rgb(tones[0]), rgb(tones[1]), light)
+        image = image + (colour - image) * shape[..., None]
+        angle = np.where(shape > 0.5, flow, angle)
+        detail = np.maximum(detail, shape)
+
+    if long_hair:
+        back, flow = oval(0.5, 0.50, 0.235, 0.30)
+        lay(back, hair, flow, 0.62)
+    body, flow = oval(0.5, 1.09, 0.44, 0.42)
+    lay(body, cloth, flow, 0.55)
+    neck = smooth(0.082, 0.07, np.abs(xx - 0.5) + wobble) * smooth(0.5, 0.54, yy) * smooth(0.735, 0.705, yy + np.abs(xx - 0.5) * 0.35)
+    lay(neck, (skin[0], skin[0]), np.full_like(xx, np.pi / 2))
+    face, flow = oval(0.5, 0.455, 0.152, 0.2)
+    lay(face, skin, flow, 0.5)
+    crown, flow = oval(0.5, 0.405, 0.18 if long_hair else 0.168, 0.2)
+    # The hairline sweeps across the brow, so the crown sits on the head rather than over it.
+    if long_hair:
+        parting = 0.365 + 0.10 * np.abs(xx - 0.56) / 0.18
+    else:
+        # Short sides come down past the temples.
+        parting = 0.325 + 0.05 * (xx - 0.38) / 0.24 + 0.17 * smooth(0.125, 0.15, np.abs(xx - 0.5))
+    lay(crown * smooth(parting + 0.012, parting - 0.012, yy + wobble), hair, flow, 0.6)
+
+    canvas, relief = paint(rng, np.clip(image, 0, 255), angle.astype(np.float32), detail, PORTRAIT)
+    finish(rng, canvas, relief, (560, 560), OUT / f"{name}.webp", 82)
 
 
 if __name__ == "__main__":
@@ -263,4 +319,16 @@ if __name__ == "__main__":
         lambda u, v: smooth(0.4, 0.7, u) * 0.8,
         (["#f4d58a", "#c9ccff", "#f4ead2"], 110, 4, ("#111c30", "#1c2b42", "#0a1020", "#25344a")),
         quality=76,
+    )
+    portrait(
+        "portrait-1", 5,
+        sky=[(0.0, "#b4b8ee"), (0.5, "#e6d8ee"), (1.0, "#f7c39c")],
+        skin=("#c08fa6", "#fbd0ac"), hair=("#23234f", "#4d4f9c"), cloth=("#4347a0", "#7d82dd"),
+        long_hair=True,
+    )
+    portrait(
+        "portrait-2", 9,
+        sky=[(0.0, "#f9d3b4"), (0.5, "#ecd3e2"), (1.0, "#b9b6ea")],
+        skin=("#8f6a92", "#eab596"), hair=("#1b1b3a", "#3b3a6b"), cloth=("#2f4a52", "#6d8f86"),
+        long_hair=False,
     )

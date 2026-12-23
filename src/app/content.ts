@@ -1,6 +1,6 @@
 /**
  * Every word on the page lives here, so copy can be edited without touching
- * layout. Statistics keep the sources they were published with.
+ * layout. Sources for the statistics are noted beside them, not shown on the page.
  */
 
 export const WAITLIST_ENDPOINT = "https://formspree.io/f/xeepqkly";
@@ -23,8 +23,6 @@ export const hero = {
 export type Segment = { text: string; signal?: 1 | 2 };
 
 export const letter = {
-  to: "Sarah Chen",
-  re: "Senior Product Designer, final round",
   paragraphs: [
     [{ text: "Hi Sarah," }],
     [
@@ -47,36 +45,19 @@ export const letter = {
     [{ text: "Warm regards," }, { text: "\nJordan Marsh, Meridian" }],
   ] as Segment[][],
   sentStatus: "Sent 24 hours after the decision",
-  loggedStatus: "Logged to Greenhouse",
   silentDays: 21,
-  silentStatus: "No reply sent",
+  silentStatus: "Still no reply.",
 };
 
 export const cost = {
   headline: ["Ghosting isn't just an applicant experience problem.", "It's a brand equity problem."],
-  primary: {
-    value: 61,
-    suffix: "%",
-    caption: "of applicants are ghosted after interviewing",
-    source: "Greenhouse, State of Job Hunting 2024",
-  },
-  secondary: [
-    {
-      value: 72,
-      prefix: "",
-      suffix: "%",
-      decimals: 0,
-      caption: "tell others about a bad experience",
-      source: "CareerArc, Candidate Experience Report",
-    },
-    {
-      value: 5.4,
-      prefix: "$",
-      suffix: "M",
-      decimals: 1,
-      caption: "lost in a year by one company to bad applicant experience",
-      source: "Virgin Media case study",
-    },
+  stats: [
+    // Greenhouse, State of Job Hunting 2024
+    { prefix: "", value: 61, suffix: "%", caption: "of applicants are ghosted after interviewing" },
+    // CareerArc, Candidate Experience Report
+    { prefix: "", value: 72, suffix: "%", caption: "tell others about a bad experience" },
+    // Virgin Media case study
+    { prefix: "$", value: 5.4, suffix: "M", caption: "lost in a year by one company to bad applicant experience" },
   ],
 };
 
@@ -107,7 +88,6 @@ export const how = {
       stage: "Analyze",
       title: "Reads the scorecard",
       body: "Messy notes become a clear, compliant reason.",
-      tag: "Phase 2",
     },
     {
       stage: "Outreach",
@@ -122,26 +102,17 @@ export const how = {
   ],
 };
 
-export const setupSources = [
-  { name: "Brand voice", detail: "Warm, direct, plain-spoken" },
-  { name: "Hiring policies", detail: "3 documents" },
-  { name: "Culture profiles", detail: "Design team, 14 people" },
-  { name: "Greenhouse", detail: "Connected by API" },
-];
+export const setupSources = ["Brand voice", "Hiring policies", "Team culture", "Your ATS"];
 
 /** Scorecard lines. `signal` is used in the letter; `withheld` never leaves the room. */
 export type NotePart = { text: string; signal?: 1 | 2; withheld?: boolean };
 
 export const scorecard = {
-  author: "Jordan Marsh",
-  role: "Hiring manager",
   lines: [
     [{ text: "Portfolio: polished, maybe too polished. " }, { text: "Might be inflating ownership.", withheld: true }],
-    [{ text: "+ Fast. Wireframes up in 25 min." }],
-    [{ text: "+ " }, { text: "Good hierarchy, clear visual logic.", signal: 1 }],
-    [{ text: "- " }, { text: "Skipped discovery. No questions about users, goals, constraints.", signal: 2 }],
+    [{ text: "Good hierarchy, clear visual logic.", signal: 1 }],
+    [{ text: "Skipped discovery. No questions about users, goals, constraints.", signal: 2 }],
     [{ text: "Debrief: " }, { text: "confident but not curious.", withheld: true }],
-    [{ text: "Craft 8/10. Process 4/10." }],
   ] as NotePart[][],
   legend: { signal: "Informs the reply", withheld: "Withheld" },
 };
@@ -153,15 +124,19 @@ export const thread = {
     { from: "Sarah", text: "I will. Thanks for being straight with me." },
   ],
   status: "Thread closed",
-  logged: "ATS updated",
+};
+
+/** Where the human work ends and Loop begins. */
+export const handoff = {
+  headline: ["Humans decide.", "Loop handles what comes after."],
+  sides: [
+    { owner: "Your team", steps: ["Interview", "Scorecard", "Decision"] },
+    { owner: "Loop", steps: ["Reply sent", "Questions answered", "Thread closed"] },
+  ],
 };
 
 export const principles = {
-  statement: ["Fully compliant", "by design."],
-  handoff: {
-    human: { owner: "Your team", steps: ["Interview", "Scorecard", "Decision"] },
-    loop: { owner: "Loop", steps: ["Reply", "Thread", "Closed"] },
-  },
+  headline: "Fully compliant by design.",
   items: [
     {
       title: "Encrypted at source",
@@ -228,7 +203,6 @@ export const waitlist = {
   atsOptions: ["Bamboo", "Greenhouse", "Ashby", "Other"],
   plans: [...pricing.tiers.map((tier) => tier.plan), "Not sure yet"],
   submit: "Join the waitlist",
-  note: "AEDT-compliant. Humans make every hiring decision.",
   successTitle: "You're on the list.",
   successBody: "We'll reach out personally when Loop opens up.",
   error: "That didn't send. Check your connection and try again.",

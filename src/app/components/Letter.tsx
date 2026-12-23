@@ -56,14 +56,3 @@ export function LetterBody({
     </div>
   );
 }
-
-export function LetterHeader({ className = "" }: { className?: string }) {
-  return (
-    <dl className={`grid grid-cols-[2.25rem_1fr] gap-y-1 text-[13px] ${className}`}>
-      <dt className="label pt-0.5 text-ink-3">To</dt>
-      <dd className="text-ink">{letter.to}</dd>
-      <dt className="label pt-0.5 text-ink-3">Re</dt>
-      <dd className="text-ink-2">{letter.re}</dd>
-    </dl>
-  );
-}

@@ -6,13 +6,11 @@
  * Palette: warm paper, ink and the brand iris, one deep night tone for the dark
  * folds, and an ember used only for silence. The painted artwork in
  * src/assets (see scripts/paint-art.py) shares these colours.
- * Type: Newsreader for display and letters, Geist for interface, Geist Mono
- * for small labels.
+ * Type: Newsreader for display and letters, Geist for interface.
  */
 @theme {
   --font-serif: "Newsreader Variable", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
   --font-sans: "Geist Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "Geist Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
 
   --color-paper: #f6f1ea;
   --color-sheet: #fffdfa;
@@ -27,6 +25,7 @@
   --color-night-2: #191b3b;
   --color-mist: #f1eef8;
   --color-haze: #9ea1c2;
+  --color-moon: #f4ead2;
   --color-ember: #b54826;
 
   --ease-loop: cubic-bezier(0.22, 1, 0.36, 1);
@@ -40,12 +39,10 @@
   }
 }
 
-@keyframes step-progress {
-  from {
-    transform: scaleX(0);
-  }
+/* Moves nothing; its end advances the walkthrough. */
+@keyframes step-timer {
   to {
-    transform: scaleX(1);
+    visibility: hidden;
   }
 }
 
@@ -92,15 +89,6 @@
 }
 
 @layer components {
-  /* Small uppercase label that orients each fold. */
-  .label {
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-
   .display {
     font-family: var(--font-serif);
     font-weight: 400;
@@ -119,19 +107,13 @@
       0 32px 64px -24px rgb(23 21 43 / 0.16);
   }
 
-  .step-progress {
-    transform-origin: left;
-    animation: step-progress linear forwards;
+  .step-timer {
+    animation: step-timer linear forwards;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .step-progress {
-    animation: none;
-    transform: scaleX(1);
   }
 }
