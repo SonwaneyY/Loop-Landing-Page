@@ -3,7 +3,7 @@ import { footer, nav } from "../content";
 
 export function Footer() {
   return (
-    <footer className="bg-night text-haze">
+    <footer className="bg-[#0a0e1c] text-haze">
       <div className="mx-auto max-w-7xl px-6 sm:px-8">
         <div className="flex flex-col gap-8 border-t border-white/12 py-10 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">

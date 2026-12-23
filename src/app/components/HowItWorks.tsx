@@ -1,11 +1,14 @@
 import { useRef, useState, type KeyboardEvent } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
+import dawn from "../../assets/dawn.webp";
 import { how } from "../content";
 import { EASE, Reveal } from "./primitives";
 import { AnalyzeVisual, ConverseVisual, OutreachVisual, SetupVisual } from "./StageVisuals";
 
 const VISUALS = [SetupVisual, AnalyzeVisual, OutreachVisual, ConverseVisual];
 const STEP_SECONDS = 7;
+/** Each step looks at a different part of the painting. */
+const VIEWS = ["6% 30%", "40% 62%", "78% 46%", "96% 100%"];
 
 /** Four steps, one stage. The stage plays through on its own until someone takes over. */
 export function HowItWorks() {
@@ -150,11 +153,14 @@ export function HowItWorks() {
           onPointerLeave={() => setHovering(false)}
           className="lg:col-span-7"
         >
-          <div className="relative flex min-h-[34rem] items-center justify-center overflow-hidden rounded-2xl bg-paper px-4 py-6 sm:min-h-[32rem] sm:px-8 lg:h-full lg:min-h-[38rem]">
-            {/* The loop, faint, behind whatever is on stage. */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute top-1/2 left-1/2 size-[46rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-iris/12"
+          <div className="relative isolate flex min-h-[34rem] items-center justify-center overflow-hidden rounded-2xl bg-paper px-4 py-6 sm:min-h-[32rem] sm:px-8 lg:h-full lg:min-h-[38rem]">
+            {/* The painting from the first fold, seen close. */}
+            <img
+              src={dawn}
+              alt=""
+              loading="lazy"
+              className="absolute inset-0 -z-10 size-full scale-110 object-cover transition-[object-position] duration-[1600ms] ease-loop motion-reduce:transition-none"
+              style={{ objectPosition: VIEWS[active] }}
             />
             <AnimatePresence mode="wait" initial={false}>
               <motion.div

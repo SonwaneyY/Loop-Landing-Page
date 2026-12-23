@@ -3,8 +3,9 @@
 
 /*
  * Loop design tokens.
- * Palette: cool letter-paper neutrals biased toward the brand iris, one deep
- * night tone for the two dark folds, and a warm ember used only for silence.
+ * Palette: warm paper, ink and the brand iris, one deep night tone for the dark
+ * folds, and an ember used only for silence. The painted artwork in
+ * src/assets (see scripts/paint-art.py) shares these colours.
  * Type: Newsreader for display and letters, Geist for interface, Geist Mono
  * for small labels.
  */
@@ -13,18 +14,18 @@
   --font-sans: "Geist Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "Geist Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
 
-  --color-paper: #f3f3f8;
-  --color-sheet: #ffffff;
-  --color-ink: #14152a;
-  --color-ink-2: #4b4d66;
-  --color-ink-3: #6b6d88;
+  --color-paper: #f6f1ea;
+  --color-sheet: #fffdfa;
+  --color-ink: #17152b;
+  --color-ink-2: #4a4660;
+  --color-ink-3: #6a6579;
   --color-iris: #646ad0;
   --color-iris-deep: #474dbb;
-  --color-iris-soft: #e2e3f8;
+  --color-iris-soft: #e5e2f6;
   --color-iris-bright: #a4a9f6;
-  --color-night: #10112a;
+  --color-night: #0f1026;
   --color-night-2: #191b3b;
-  --color-mist: #edeef9;
+  --color-mist: #f1eef8;
   --color-haze: #9ea1c2;
   --color-ember: #b54826;
 
@@ -113,9 +114,9 @@
     border: 1px solid color-mix(in srgb, var(--color-ink) 9%, transparent);
     border-radius: 10px;
     box-shadow:
-      0 1px 1px rgb(20 21 42 / 0.03),
-      0 8px 16px -6px rgb(20 21 42 / 0.06),
-      0 32px 64px -24px rgb(20 21 42 / 0.16);
+      0 1px 1px rgb(23 21 43 / 0.03),
+      0 8px 16px -6px rgb(23 21 43 / 0.06),
+      0 32px 64px -24px rgb(23 21 43 / 0.16);
   }
 
   .step-progress {

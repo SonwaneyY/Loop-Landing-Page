@@ -1,5 +1,6 @@
 import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import { AnimatePresence, motion, useInView } from "motion/react";
+import night from "../../assets/night.webp";
 import { WAITLIST_ENDPOINT, cost, waitlist } from "../content";
 import { Arrow, EASE, Ring, StatusRing, useRingProgress } from "./primitives";
 
@@ -114,18 +115,24 @@ export function Waitlist({ plan, onPlanChange }: { plan: string; onPlanChange: (
   };
 
   return (
-    <section id="waitlist" className="relative overflow-hidden bg-night text-mist [color-scheme:dark]">
+    <section id="waitlist" className="relative isolate overflow-hidden bg-night text-mist [color-scheme:dark]">
+      <img
+        src={night}
+        alt=""
+        loading="lazy"
+        className="absolute inset-0 -z-10 size-full object-cover object-[5%_100%] lg:object-bottom"
+      />
       <div className="mx-auto grid max-w-7xl items-center gap-14 px-6 py-24 sm:px-8 lg:grid-cols-12 lg:gap-8 lg:py-36">
         <div ref={ringRef} className="lg:col-span-6">
           <Ring progress={progress} className="mx-auto w-full max-w-[19rem] sm:max-w-[27rem] lg:mx-0 lg:max-w-[31rem]">
             <h2 className="display max-w-[5em] text-[clamp(2.75rem,6vw,5rem)]">{waitlist.headline}</h2>
-            <p className="mt-4 max-w-[13rem] text-sm leading-snug text-haze sm:max-w-[16rem] sm:text-base">
+            <p className="mt-4 max-w-[13rem] text-sm leading-snug text-mist/90 sm:max-w-[16rem] sm:text-base">
               {waitlist.body}
             </p>
           </Ring>
         </div>
 
-        <div className="lg:col-span-5 lg:col-start-8">
+        <div className="rounded-3xl border border-white/12 bg-night/70 p-6 backdrop-blur-md sm:p-10 lg:col-span-6 lg:col-start-7">
           <AnimatePresence mode="wait" initial={false}>
             {status === "sent" ? (
               <motion.div

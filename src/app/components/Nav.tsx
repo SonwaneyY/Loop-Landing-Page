@@ -1,26 +1,12 @@
-import { useEffect, useState } from "react";
 import logo from "../logo.png";
 import { nav, hero } from "../content";
 
 export function Nav() {
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3">
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-5 sm:pt-5">
       <nav
         aria-label="Main"
-        className={`pointer-events-auto mx-auto flex h-14 max-w-[78.5rem] items-center justify-between rounded-full border pr-2 pl-3 sm:pl-5 transition-[background-color,border-color,box-shadow,backdrop-filter] duration-500 ease-loop ${
-          scrolled
-            ? "border-ink/8 bg-sheet/85 shadow-[0_8px_32px_-12px_rgb(20_21_42/0.25)] backdrop-blur-xl"
-            : "border-transparent bg-transparent"
-        }`}
+        className="pointer-events-auto mx-auto flex h-14 max-w-[78.5rem] items-center justify-between rounded-full border border-white/50 bg-sheet/80 pr-2 pl-3 shadow-[0_8px_32px_-14px_rgb(23_21_43/0.3)] backdrop-blur-xl sm:pl-5"
       >
         <a href="#top" className="flex items-center" aria-label="Loop, back to top">
           <img src={logo} alt="Loop" width={720} height={280} className="h-8 w-auto" />
