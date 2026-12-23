@@ -53,7 +53,7 @@ export const letter = {
 };
 
 export const cost = {
-  headline: ["Silence is costing", "your brand."],
+  headline: ["Ghosting isn't just a candidate experience problem.", "It's a brand equity problem."],
   primary: {
     value: 61,
     suffix: "%",
@@ -96,7 +96,7 @@ export const voices = [
 ];
 
 export const how = {
-  headline: ["You reject.", "Loop does the rest."],
+  headline: ["Rejected in your ATS.", "Handled by Loop."],
   steps: [
     {
       stage: "Setup",
@@ -157,7 +157,7 @@ export const thread = {
 };
 
 export const principles = {
-  statement: ["Tell them why.", "Stay compliant."],
+  statement: ["Humans decide.", "Loop handles what comes after."],
   handoff: {
     human: { owner: "Your team", steps: ["Interview", "Scorecard", "Decision"] },
     loop: { owner: "Loop", steps: ["Reply", "Thread", "Closed"] },
@@ -183,8 +183,8 @@ export const principles = {
 };
 
 export const pricing = {
-  headline: ["Every candidate answered.", "From $99 a month."],
-  footnote: "No per-candidate fees. Cancel anytime.",
+  headline: ["Simple pricing.", "No per-candidate fees."],
+  footnote: "Billed monthly. No contracts. Cancel anytime.",
   cta: "Join the waitlist",
   tiers: [
     {

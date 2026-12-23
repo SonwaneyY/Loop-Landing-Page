@@ -45,7 +45,7 @@ export function HowItWorks() {
       <div className="mx-auto grid max-w-7xl gap-10 px-6 py-24 sm:px-8 lg:grid-cols-12 lg:gap-12 lg:py-28">
         <div className="flex flex-col lg:col-span-5">
           <Reveal>
-            <h2 className="display text-[clamp(2.25rem,3.8vw,3.5rem)]">
+            <h2 className="display text-[clamp(2.25rem,3.3vw,3rem)] lg:whitespace-nowrap">
               {how.headline.map((line) => (
                 <span key={line} className="block">
                   {line}

@@ -29,8 +29,8 @@ export function Cost() {
 
         <div className="lg:col-span-6">
           <Reveal>
-            <h2 className="display text-[clamp(2.5rem,5vw,4.5rem)]">
-              <span className="text-haze">{cost.headline[0]}</span> <span className="block">{cost.headline[1]}</span>
+            <h2 className="display text-[clamp(2rem,3.7vw,3.25rem)]">
+              <span className="text-haze">{cost.headline[0]}</span> {cost.headline[1]}
             </h2>
           </Reveal>
 
