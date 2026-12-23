@@ -11,8 +11,8 @@ export const nav = [
 ];
 
 export const hero = {
-  headline: "Turn every rejected candidate into a brand asset.",
-  body: "Loop sends every rejected candidate honest, personal feedback. Your team does nothing extra.",
+  headline: "Turn every rejected applicant into a brand asset.",
+  body: "Loop sends every rejected applicant honest, personal feedback. Your team does nothing extra.",
   primaryCta: "Join the waitlist",
   secondaryCta: "See how it works",
   integrationsLabel: "Built to integrate with",
@@ -53,11 +53,11 @@ export const letter = {
 };
 
 export const cost = {
-  headline: ["Ghosting isn't just a candidate experience problem.", "It's a brand equity problem."],
+  headline: ["Ghosting isn't just an applicant experience problem.", "It's a brand equity problem."],
   primary: {
     value: 61,
     suffix: "%",
-    caption: "of candidates are ghosted after interviewing",
+    caption: "of applicants are ghosted after interviewing",
     source: "Greenhouse, State of Job Hunting 2024",
   },
   secondary: [
@@ -74,7 +74,7 @@ export const cost = {
       prefix: "$",
       suffix: "M",
       decimals: 1,
-      caption: "lost in a year by one company to bad candidate experience",
+      caption: "lost in a year by one company to bad applicant experience",
       source: "Virgin Media case study",
     },
   ],
@@ -96,7 +96,7 @@ export const voices = [
 ];
 
 export const how = {
-  headline: ["Rejected in your ATS.", "Handled by Loop."],
+  headline: "Loop automatically handles post-rejection sentiment and communication.",
   steps: [
     {
       stage: "Setup",
@@ -157,7 +157,7 @@ export const thread = {
 };
 
 export const principles = {
-  statement: ["Humans decide.", "Loop handles what comes after."],
+  statement: ["Fully compliant", "by design."],
   handoff: {
     human: { owner: "Your team", steps: ["Interview", "Scorecard", "Decision"] },
     loop: { owner: "Loop", steps: ["Reply", "Thread", "Closed"] },
@@ -183,7 +183,7 @@ export const principles = {
 };
 
 export const pricing = {
-  headline: ["Simple pricing.", "No per-candidate fees."],
+  headline: ["Simple pricing.", "No per-applicant fees."],
   footnote: "Billed monthly. No contracts. Cancel anytime.",
   cta: "Join the waitlist",
   tiers: [

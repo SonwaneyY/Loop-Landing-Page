@@ -162,7 +162,7 @@ export function OutreachVisual() {
   );
 }
 
-/** 04. The candidate writes back, and Loop sees the thread through. */
+/** 04. The applicant writes back, and Loop sees the thread through. */
 export function ConverseVisual() {
   const beat = useBeats([300, 1500, 2800, 3900]);
   const closed = beat >= 4;

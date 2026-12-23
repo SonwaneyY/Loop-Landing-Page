@@ -1,4 +1,4 @@
-import { useRef, useState, type KeyboardEvent } from "react";
+import { Fragment, useRef, useState, type KeyboardEvent } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
 import dawn from "../../assets/dawn.webp";
 import { how } from "../content";
@@ -48,11 +48,13 @@ export function HowItWorks() {
       <div className="mx-auto grid max-w-7xl gap-10 px-6 py-24 sm:px-8 lg:grid-cols-12 lg:gap-12 lg:py-28">
         <div className="flex flex-col lg:col-span-5">
           <Reveal>
-            <h2 className="display text-[clamp(2.25rem,3.3vw,3rem)] lg:whitespace-nowrap">
-              {how.headline.map((line) => (
-                <span key={line} className="block">
-                  {line}
-                </span>
+            <h2 className="display text-[clamp(2.25rem,3.3vw,3rem)]">
+              {how.headline.split(" ").map((word, i) => (
+                // Hyphenated words stay on one line.
+                <Fragment key={i}>
+                  {i > 0 && " "}
+                  <span className="whitespace-nowrap">{word}</span>
+                </Fragment>
               ))}
             </h2>
           </Reveal>

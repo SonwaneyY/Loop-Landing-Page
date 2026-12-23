@@ -98,7 +98,7 @@ function HeroLetter({ mode, typed, day, select }: ReturnType<typeof useLetterSto
     <div className="relative mx-auto w-full max-w-[31rem] lg:mr-0">
       <div
         role="group"
-        aria-label="Compare the candidate's experience"
+        aria-label="Compare the applicant's experience"
         className="relative z-10 mx-auto mb-5 flex w-fit rounded-full border border-white/60 bg-sheet/75 p-1 shadow-[0_8px_24px_-12px_rgb(23_21_43/0.35)] backdrop-blur-md"
       >
         {MODES.map((option) => (
