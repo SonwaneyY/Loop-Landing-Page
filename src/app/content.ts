@@ -11,9 +11,8 @@ export const nav = [
 ];
 
 export const hero = {
-  eyebrow: "For high-volume recruiting teams",
-  headline: "Turn every rejected candidate into a brand asset.",
-  body: "61% of interviewed candidates never hear back. Loop replies to every one of them, personally and on-brand, with no extra work for your team.",
+  headline: ["Say no.", "Keep them as fans."],
+  body: "Loop sends every rejected candidate honest, personal feedback. Your team does nothing extra.",
   primaryCta: "Join the waitlist",
   secondaryCta: "See how it works",
   integrationsLabel: "Built to integrate with",
@@ -30,19 +29,19 @@ export const letter = {
     [{ text: "Hi Sarah," }],
     [
       {
-        text: "Thank you for spending time with our team. We've decided not to move forward, and we want to be honest about why.",
+        text: "Thank you for spending time with us. We won't be moving forward, and here's why.",
       },
     ],
     [
-      { text: "Your craft is strong. " },
-      { text: "The hierarchy and clarity in your wireframes stood out.", signal: 1 },
-      { text: " For this role, we needed to see " },
+      { text: "Your wireframes " },
+      { text: "stood out for hierarchy and clarity.", signal: 1 },
+      { text: " For this role, we needed " },
       { text: "more discovery before design", signal: 2 },
-      { text: ": questions about users, goals and constraints." },
+      { text: "." },
     ],
     [
       {
-        text: "This isn't a reflection of your talent. We hope the feedback is useful, and we wish you well.",
+        text: "We hope this helps, and we wish you well.",
       },
     ],
     [{ text: "Warm regards," }, { text: "\nJordan Marsh, Meridian" }],
@@ -54,12 +53,11 @@ export const letter = {
 };
 
 export const cost = {
-  label: "The cost of silence",
-  headline: ["Ghosting isn't just a candidate experience problem.", "It's a brand equity problem."],
+  headline: ["Silence is costing", "your brand."],
   primary: {
     value: 61,
     suffix: "%",
-    caption: "of candidates are ghosted after a face-to-face interview",
+    caption: "of candidates are ghosted after interviewing",
     source: "Greenhouse, State of Job Hunting 2024",
   },
   secondary: [
@@ -68,7 +66,7 @@ export const cost = {
       prefix: "",
       suffix: "%",
       decimals: 0,
-      caption: "share a poor experience publicly or with their network",
+      caption: "tell others about a bad experience",
       source: "CareerArc, Candidate Experience Report",
     },
     {
@@ -76,7 +74,7 @@ export const cost = {
       prefix: "$",
       suffix: "M",
       decimals: 1,
-      caption: "in annual revenue lost to poor candidate experience at one company",
+      caption: "lost in a year by one company to bad candidate experience",
       source: "Virgin Media case study",
     },
   ],
@@ -98,29 +96,28 @@ export const voices = [
 ];
 
 export const how = {
-  label: "How it works",
-  headline: ["Rejected in your ATS.", "Handled by Loop."],
+  headline: ["You reject.", "Loop does the rest."],
   steps: [
     {
       stage: "Setup",
       title: "Learns your voice",
-      body: "Trained on your policies, brand voice and culture, so every message sounds like your team.",
+      body: "Your policies, tone and culture. It sounds like you.",
     },
     {
       stage: "Analyze",
       title: "Reads the scorecard",
-      body: "Turns scattered interview notes into a clear, compliant rationale.",
+      body: "Messy notes become a clear, compliant reason.",
       tag: "Phase 2",
     },
     {
       stage: "Outreach",
       title: "Writes the reply",
-      body: "Sends a personal rejection with real feedback, then logs it to your ATS.",
+      body: "Real feedback, sent and logged to your ATS.",
     },
     {
       stage: "Converse",
       title: "Closes the thread",
-      body: "Answers candidate replies and brings in a recruiter only when a human is needed.",
+      body: "Answers replies. Calls you in only when needed.",
     },
   ],
 };
@@ -151,17 +148,16 @@ export const scorecard = {
 
 export const thread = {
   messages: [
-    { from: "Sarah", text: "Thank you. This is the most useful rejection I've had. Was it mainly process?" },
-    { from: "Loop", text: "Mainly process, yes. Your craft was strong, and we'd be glad to hear from you again." },
-    { from: "Sarah", text: "I will apply again. Thanks for being straight with me." },
+    { from: "Sarah", text: "Most useful rejection I've had. Was it mainly process?" },
+    { from: "Loop", text: "Mainly, yes. Your craft was strong. Do apply again." },
+    { from: "Sarah", text: "I will. Thanks for being straight with me." },
   ],
   status: "Thread closed",
   logged: "ATS updated",
 };
 
 export const principles = {
-  label: "Compliance by design",
-  statement: ["Humans decide.", "Loop handles what comes after."],
+  statement: ["Tell them why.", "Stay compliant."],
   handoff: {
     human: { owner: "Your team", steps: ["Interview", "Scorecard", "Decision"] },
     loop: { owner: "Loop", steps: ["Reply", "Thread", "Closed"] },
@@ -169,27 +165,26 @@ export const principles = {
   items: [
     {
       title: "Encrypted at source",
-      body: "Interview notes are anonymized and end-to-end encrypted before they are processed.",
+      body: "Notes are anonymized and encrypted first.",
     },
     {
       title: "Rewritten, never forwarded",
-      body: "Feedback informs the message. It never becomes the message.",
+      body: "Your raw notes are never sent.",
     },
     {
       title: "Auditable by default",
-      body: "Every send is logged with a full decision trace. AEDT-compliant from day one.",
+      body: "Every send is traceable. AEDT-compliant.",
     },
     {
       title: "No migration",
-      body: "Connects to your ATS by API. One setup, and your team never leaves its existing system.",
+      body: "One API setup. Keep your ATS.",
     },
   ],
 };
 
 export const pricing = {
-  label: "Pricing",
-  headline: ["Simple pricing.", "No per-candidate fees."],
-  footnote: "Billed monthly. No contracts. Cancel anytime.",
+  headline: ["Every candidate answered.", "From $99 a month."],
+  footnote: "No per-candidate fees. Cancel anytime.",
   cta: "Join the waitlist",
   tiers: [
     {
@@ -208,7 +203,7 @@ export const pricing = {
       features: ["Everything in Starter", "Custom AI training on your tone", "Escalation logic", "Priority onboarding"],
       plan: "Growth — $299/mo (up to 20 open roles)",
       featured: true,
-      badge: "Most popular",
+      badge: "Recommended",
     },
     {
       name: "Scale",
@@ -228,7 +223,7 @@ export const pricing = {
 
 export const waitlist = {
   headline: "Close the loop.",
-  body: "We're launching soon. Join the waitlist and be first in line.",
+  body: "Launching soon. Be first in line.",
   roles: ["Recruiter / TA", "Hiring Manager", "Head of Talent / People Ops", "Founder / CEO", "Other"],
   atsOptions: ["Bamboo", "Greenhouse", "Ashby", "Other"],
   plans: [...pricing.tiers.map((tier) => tier.plan), "Not sure yet"],

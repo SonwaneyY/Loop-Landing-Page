@@ -30,7 +30,7 @@ Each fold has one job and one visual focus.
 | The cost of silence | 61%, drawn as a loop that never closes, with two supporting figures |
 | Voices | One research quote at a time |
 | How it works | Four steps on a single stage: setup, scorecard, reply, thread. Plays through on its own, or pick a step. |
-| Compliance by design | "Humans decide. Loop handles what comes after." plus the handoff line and four guarantees |
+| Compliance | "Tell them why. Stay compliant." plus the handoff line and four guarantees |
 | Pricing | Three plans. Choosing one pre-fills the waitlist form. |
 | Waitlist | The loop closes. Form posts to Formspree. |
 

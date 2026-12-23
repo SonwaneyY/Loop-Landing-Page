@@ -8,8 +8,7 @@ export function Pricing({ onChoose }: { onChoose: (plan: string) => void }) {
       <div className="mx-auto max-w-7xl px-6 py-24 sm:px-8 lg:py-32">
         <Reveal className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
-            <p className="label mb-6 text-iris-deep">{pricing.label}</p>
-            <h2 className="display text-[clamp(2.25rem,4.4vw,4rem)]">
+            <h2 className="display text-[clamp(2rem,4.4vw,4rem)]">
               {pricing.headline.map((line) => (
                 <span key={line} className="block">
                   {line}

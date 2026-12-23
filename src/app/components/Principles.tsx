@@ -45,7 +45,6 @@ export function Principles() {
       <div className="mx-auto grid max-w-7xl gap-14 px-6 py-24 sm:px-8 lg:grid-cols-12 lg:gap-12 lg:py-32">
         <div className="flex flex-col justify-between gap-14 lg:col-span-6">
           <Reveal>
-            <p className="label mb-6 text-iris-deep">{principles.label}</p>
             <h2 className="display text-[clamp(2.5rem,5.2vw,4.75rem)]">
               {principles.statement[0]}
               <br />

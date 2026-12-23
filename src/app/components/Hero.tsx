@@ -159,7 +159,6 @@ function HeroLetter() {
 
 export function Hero() {
   const reduced = useReducedMotion();
-  const words = hero.headline.split(" ");
 
   return (
     <section id="top" className="relative overflow-hidden">
@@ -172,31 +171,25 @@ export function Hero() {
       <div className="relative mx-auto flex min-h-svh max-w-7xl flex-col px-6 pt-28 pb-8 sm:px-8">
         <div className="grid flex-1 items-center gap-14 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-7">
-            <motion.p
-              className="label mb-7 text-iris-deep"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.8, delay: 0.1 }}
+            <h1
+              aria-label={hero.headline.join(" ")}
+              className="display text-[clamp(2.75rem,5.4vw,5rem)] sm:whitespace-nowrap"
             >
-              {hero.eyebrow}
-            </motion.p>
-
-            <h1 aria-label={hero.headline} className="display max-w-[11em] text-[clamp(2.75rem,5.6vw,5.25rem)]">
-              {words.map((word, i) => (
-                <span
-                  key={i}
-                  aria-hidden="true"
-                  className="-mb-[0.16em] inline-block overflow-hidden pb-[0.16em] align-bottom"
-                >
-                  <motion.span
-                    className="inline-block"
-                    initial={reduced ? false : { y: "115%" }}
-                    animate={{ y: 0 }}
-                    transition={{ duration: 0.95, ease: EASE, delay: 0.15 + i * 0.055 }}
-                  >
-                    {word}
-                    {i < words.length - 1 ? "\u00a0" : ""}
-                  </motion.span>
+              {hero.headline.map((line, l) => (
+                <span key={line} aria-hidden="true" className="block">
+                  {line.split(" ").map((word, i, words) => (
+                    <span key={i} className="-mb-[0.16em] inline-block overflow-hidden pb-[0.16em] align-bottom">
+                      <motion.span
+                        className="inline-block"
+                        initial={reduced ? false : { y: "115%" }}
+                        animate={{ y: 0 }}
+                        transition={{ duration: 0.95, ease: EASE, delay: 0.15 + (l * 2 + i) * 0.07 }}
+                      >
+                        {word}
+                        {i < words.length - 1 ? "\u00a0" : ""}
+                      </motion.span>
+                    </span>
+                  ))}
                 </span>
               ))}
             </h1>
@@ -242,7 +235,7 @@ export function Hero() {
           animate={{ opacity: 1 }}
           transition={{ duration: 1, delay: 1 }}
         >
-          <p className="label shrink-0 text-ink-3">{hero.integrationsLabel}</p>
+          <p className="shrink-0 text-sm text-ink-3">{hero.integrationsLabel}</p>
           <ul className="flex flex-wrap gap-x-7 gap-y-1.5 text-[15px] font-medium text-ink-2">
             {hero.integrations.map((name) => (
               <li key={name}>{name}</li>
