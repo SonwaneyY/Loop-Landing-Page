@@ -11,7 +11,7 @@ export const nav = [
 ];
 
 export const hero = {
-  headline: ["Say no.", "Keep them as fans."],
+  headline: "Turn every rejected candidate into a brand asset.",
   body: "Loop sends every rejected candidate honest, personal feedback. Your team does nothing extra.",
   primaryCta: "Join the waitlist",
   secondaryCta: "See how it works",

@@ -202,25 +202,22 @@ export function Hero() {
         <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col px-5 pt-24 pb-6 sm:px-8 sm:pt-28">
           <div className="grid flex-1 items-center gap-10 lg:grid-cols-12 lg:gap-8">
             <div className="lg:col-span-7">
-              <h1
-                aria-label={hero.headline.join(" ")}
-                className="display text-[clamp(2.75rem,5.6vw,5.375rem)] sm:whitespace-nowrap"
-              >
-                {hero.headline.map((line, l) => (
-                  <span key={line} aria-hidden="true" className="block">
-                    {line.split(" ").map((word, i, words) => (
-                      <span key={i} className="-mb-[0.16em] inline-block overflow-hidden pb-[0.16em] align-bottom">
-                        <motion.span
-                          className="inline-block"
-                          initial={reduced ? false : { y: "115%" }}
-                          animate={{ y: 0 }}
-                          transition={{ duration: 0.95, ease: EASE, delay: 0.15 + (l * 2 + i) * 0.07 }}
-                        >
-                          {word}
-                          {i < words.length - 1 ? "\u00a0" : ""}
-                        </motion.span>
-                      </span>
-                    ))}
+              <h1 aria-label={hero.headline} className="display max-w-[11em] text-[clamp(2.75rem,5.6vw,5.25rem)]">
+                {hero.headline.split(" ").map((word, i, words) => (
+                  <span
+                    key={i}
+                    aria-hidden="true"
+                    className="-mb-[0.16em] inline-block overflow-hidden pb-[0.16em] align-bottom"
+                  >
+                    <motion.span
+                      className="inline-block"
+                      initial={reduced ? false : { y: "115%" }}
+                      animate={{ y: 0 }}
+                      transition={{ duration: 0.95, ease: EASE, delay: 0.15 + i * 0.055 }}
+                    >
+                      {word}
+                      {i < words.length - 1 ? "\u00a0" : ""}
+                    </motion.span>
                   </span>
                 ))}
               </h1>
