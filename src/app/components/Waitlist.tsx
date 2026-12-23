@@ -125,7 +125,7 @@ export function Waitlist({ plan, onPlanChange }: { plan: string; onPlanChange: (
       <div className="mx-auto grid max-w-7xl items-center gap-14 px-6 py-24 sm:px-8 lg:grid-cols-12 lg:gap-8 lg:py-36">
         <div ref={ringRef} className="lg:col-span-6">
           <Ring progress={progress} className="mx-auto w-full max-w-[19rem] sm:max-w-[27rem] lg:mx-0 lg:max-w-[31rem]">
-            <h2 className="display max-w-[5em] text-[clamp(2.75rem,6vw,5rem)]">{waitlist.headline}</h2>
+            <h2 className="display max-w-[7.5em] text-[clamp(2.125rem,4vw,3.5rem)]">{waitlist.headline}</h2>
             <p className="mt-4 max-w-[13rem] text-sm leading-snug text-mist/90 sm:max-w-[16rem] sm:text-base">
               {waitlist.body}
             </p>

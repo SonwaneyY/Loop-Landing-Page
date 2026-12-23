@@ -222,7 +222,7 @@ export const pricing = {
 };
 
 export const waitlist = {
-  headline: "Close the loop.",
+  headline: "Your next rejection can build your brand.",
   body: "Launching soon. Be first in line.",
   roles: ["Recruiter / TA", "Hiring Manager", "Head of Talent / People Ops", "Founder / CEO", "Other"],
   atsOptions: ["Bamboo", "Greenhouse", "Ashby", "Other"],
