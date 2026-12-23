@@ -16,24 +16,23 @@ Loop never makes hiring decisions. It handles what happens after one is made.
 
 ## The Page
 
-A standalone, single-file landing page built without frameworks or build tools. Designed to validate the business model through early access signups.
+A single-page marketing site designed to validate the business model through waitlist signups.
 
 **Live:** [loophiring.com](https://loophiring.com) *(coming soon)*
 
-### Sections
+### Folds
 
-- Hero with gradient glow + ATS trust bar
-- Problem narrative — capacity framing, not cultural critique
-- Stats with count-up animation on scroll
-- Insight — where the ATS gap lives
-- How It Works — 4-stage activation model
-- Product demo — typewriter simulation of a Loop-generated rejection email
-- Legal compliance — AEDT, encryption, auditability
-- Before / After comparison
-- Impact — what Loop protects
-- Research voices — quotes from 7 months of primary interviews
-- ATS integrations
-- Early access form (Formspree)
+Each fold has one job and one visual focus.
+
+| Fold | Focus |
+|------|-------|
+| Hero | A blank page ("Day 21, still no reply") that becomes the letter Loop writes. Toggle between *Without Loop* and *With Loop*. |
+| The cost of silence | 61%, drawn as a loop that never closes, with two supporting figures |
+| Voices | One research quote at a time |
+| How it works | Four steps on a single stage: setup, scorecard, reply, thread. Plays through on its own, or pick a step. |
+| Compliance by design | "Humans decide. Loop handles what comes after." plus the handoff line and four guarantees |
+| Pricing | Three plans. Choosing one pre-fills the waitlist form. |
+| Waitlist | The loop closes. Form posts to Formspree. |
 
 ---
 
@@ -41,19 +40,34 @@ A standalone, single-file landing page built without frameworks or build tools. 
 
 | Layer | Choice |
 |-------|--------|
-| Markup | Semantic HTML5 |
-| Styles | Vanilla CSS with custom properties |
-| Behaviour | Vanilla JS — IntersectionObserver, async fetch |
-| Font | Inter (Google Fonts) |
+| Framework | React 18 + Vite |
+| Styles | Tailwind CSS v4, design tokens in `src/styles/index.css` |
+| Motion | `motion` (respects `prefers-reduced-motion`) |
+| Type | Newsreader (display, letters), Geist (interface), Geist Mono (labels), self-hosted via Fontsource |
 | Form | Formspree |
-| Icons | Lucide (SVG, inline) |
-| Server | Node.js static file server (`server.cjs`) |
 
-No framework. No build step. No dependencies to install.
+### Where things live
+
+| Path | What |
+|------|------|
+| `src/app/content.ts` | Every word on the page, plus the Formspree endpoint. Edit copy here. |
+| `src/styles/index.css` | Colour, type and motion tokens |
+| `src/app/components/` | One file per fold, plus shared primitives |
+| `public/` | Favicon and social share image |
+| `src/imports/` | Research, content strategy and reference notes |
 
 ---
 
 ## Running Locally
 
 ```bash
-node server.cjs
+npm install
+```
+
+```bash
+npm run dev
+```
+
+```bash
+npm run build
+```

@@ -1,3 +1,136 @@
-@import './fonts.css';
-@import './tailwind.css';
-@import './theme.css';
+@import "tailwindcss" source(none);
+@source '../**/*.{ts,tsx}';
+
+/*
+ * Loop design tokens.
+ * Palette: cool letter-paper neutrals biased toward the brand iris, one deep
+ * night tone for the two dark folds, and a warm ember used only for silence.
+ * Type: Newsreader for display and letters, Geist for interface, Geist Mono
+ * for small labels.
+ */
+@theme {
+  --font-serif: "Newsreader Variable", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --color-paper: #f3f3f8;
+  --color-sheet: #ffffff;
+  --color-ink: #14152a;
+  --color-ink-2: #4b4d66;
+  --color-ink-3: #6b6d88;
+  --color-iris: #646ad0;
+  --color-iris-deep: #474dbb;
+  --color-iris-soft: #e2e3f8;
+  --color-iris-bright: #a4a9f6;
+  --color-night: #10112a;
+  --color-night-2: #191b3b;
+  --color-mist: #edeef9;
+  --color-haze: #9ea1c2;
+  --color-ember: #b54826;
+
+  --ease-loop: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-caret: caret 1s steps(1) infinite;
+}
+
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes step-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-iris);
+    color: #fff;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-iris);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  /* Small uppercase label that orients each fold. */
+  .label {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .display {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.022em;
+    line-height: 1.02;
+  }
+
+  /* The paper sheet every product visual sits on. */
+  .sheet {
+    background: var(--color-sheet);
+    border: 1px solid color-mix(in srgb, var(--color-ink) 9%, transparent);
+    border-radius: 10px;
+    box-shadow:
+      0 1px 1px rgb(20 21 42 / 0.03),
+      0 8px 16px -6px rgb(20 21 42 / 0.06),
+      0 32px 64px -24px rgb(20 21 42 / 0.16);
+  }
+
+  .step-progress {
+    transform-origin: left;
+    animation: step-progress linear forwards;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .step-progress {
+    animation: none;
+    transform: scaleX(1);
+  }
+}
