@@ -1,0 +1,223 @@
+/**
+ * Every word on the page lives here, so copy can be edited without touching
+ * layout. Sources for the statistics are noted beside them, not shown on the page.
+ */
+
+export const WAITLIST_ENDPOINT = "https://formspree.io/f/xeepqkly";
+
+export const nav = [
+  { label: "How it works", href: "#how-it-works" },
+  { label: "Pricing", href: "#pricing" },
+];
+
+export const hero = {
+  headline: "Turn every rejected applicant into a brand asset.",
+  body: "Loop sends every rejected applicant honest, personal feedback. Your team does nothing extra.",
+  primaryCta: "Join the waitlist",
+  secondaryCta: "See how it works",
+  integrationsLabel: "Built to integrate with",
+  integrations: ["Greenhouse", "Workday", "Ashby", "BambooHR", "Lever", "SmartRecruiters"],
+};
+
+/** A letter segment. `signal` links a sentence back to the scorecard line that informed it. */
+export type Segment = { text: string; signal?: 1 | 2 };
+
+export const letter = {
+  paragraphs: [
+    [{ text: "Hi Sarah," }],
+    [
+      {
+        text: "Thank you for spending time with us. We won't be moving forward, and here's why.",
+      },
+    ],
+    [
+      { text: "Your wireframes " },
+      { text: "stood out for hierarchy and clarity.", signal: 1 },
+      { text: " For this role, we needed " },
+      { text: "more discovery before design", signal: 2 },
+      { text: "." },
+    ],
+    [
+      {
+        text: "We hope this helps, and we wish you well.",
+      },
+    ],
+    [{ text: "Warm regards," }, { text: "\nJordan Marsh, Meridian" }],
+  ] as Segment[][],
+  sentStatus: "Sent 24 hours after the decision",
+  silentDays: 21,
+  silentStatus: "Still no reply.",
+};
+
+export const cost = {
+  headline: ["Ghosting isn't just an applicant experience problem.", "It's a brand equity problem."],
+  stats: [
+    // Greenhouse, State of Job Hunting 2024
+    { prefix: "", value: 61, suffix: "%", caption: "of applicants are ghosted after interviewing" },
+    // CareerArc, Candidate Experience Report
+    { prefix: "", value: 72, suffix: "%", caption: "tell others about a bad experience" },
+    // Virgin Media case study
+    { prefix: "$", value: 5.4, suffix: "M", caption: "lost in a year by one company to bad applicant experience" },
+  ],
+};
+
+export const voices = [
+  {
+    quote:
+      "Every recruiter I know has candidates they meant to follow up with and never did. It's not indifference, it's physics.",
+    role: "Head of Talent",
+    company: "Series B tech company",
+  },
+  {
+    quote:
+      "One bad rejection experience posted publicly can undo months of employer brand work. You don't get a second chance at that first silence.",
+    role: "Recruiting Leader",
+    company: "Design consultancy",
+  },
+];
+
+export const how = {
+  headline: "Loop automatically handles post-rejection sentiment and communication.",
+  steps: [
+    {
+      stage: "Setup",
+      title: "Learns your voice",
+      body: "Every message sounds like your team.",
+    },
+    {
+      stage: "Analyze",
+      title: "Reads the scorecard",
+      body: "Messy notes become a clear, compliant reason.",
+    },
+    {
+      stage: "Outreach",
+      title: "Writes the reply",
+      body: "Sent for you and logged to your ATS.",
+    },
+    {
+      stage: "Converse",
+      title: "Closes the thread",
+      body: "Brings you in only when needed.",
+    },
+  ],
+};
+
+export const setupSources = ["Brand voice", "Hiring policies", "Team culture", "Your ATS"];
+
+/** Scorecard lines. `signal` is used in the letter; `withheld` never leaves the room. */
+export type NotePart = { text: string; signal?: 1 | 2; withheld?: boolean };
+
+export const scorecard = {
+  lines: [
+    [{ text: "Portfolio: polished, maybe too polished. " }, { text: "Might be inflating ownership.", withheld: true }],
+    [{ text: "Good hierarchy, clear visual logic.", signal: 1 }],
+    [{ text: "Skipped discovery. No questions about users, goals, constraints.", signal: 2 }],
+    [{ text: "Debrief: " }, { text: "confident but not curious.", withheld: true }],
+  ] as NotePart[][],
+  legend: { signal: "Informs the reply", withheld: "Withheld" },
+};
+
+export const thread = {
+  messages: [
+    { from: "Sarah", text: "Most useful rejection I've had. Was it mainly process?" },
+    { from: "Loop", text: "Mainly, yes. Your craft was strong. Do apply again." },
+    { from: "Sarah", text: "I will. Thanks for being straight with me." },
+  ],
+  status: "Thread closed",
+};
+
+/** Where the human work ends and Loop begins. */
+export const handoff = {
+  headline: ["Humans decide.", "Loop handles what comes after."],
+  sides: [
+    { owner: "Your team", steps: ["Interview", "Scorecard", "Decision"] },
+    { owner: "Loop", steps: ["Reply sent", "Questions answered", "Thread closed"] },
+  ],
+};
+
+export const principles = {
+  headline: "Fully compliant by design.",
+  items: [
+    {
+      title: "Encrypted at source",
+      body: "Notes are anonymized before processing.",
+    },
+    {
+      title: "Rewritten, never forwarded",
+      body: "Applicants only see the finished letter.",
+    },
+    {
+      title: "Auditable by default",
+      body: "Every send is traceable. AEDT-compliant.",
+    },
+    {
+      title: "No migration",
+      body: "One API setup. Keep your ATS.",
+    },
+  ],
+};
+
+export const pricing = {
+  headline: ["Simple pricing.", "No per-applicant fees."],
+  footnote: "Cancel anytime.",
+  cta: "Join the waitlist",
+  tiers: [
+    {
+      name: "Starter",
+      price: 99,
+      features: [
+        "Up to 5 open roles",
+        "300 messages a month",
+        "Personal rejection emails",
+        "Answers to applicant replies",
+        "Logging to your ATS",
+        "Encrypted email",
+      ],
+      plan: "Starter — $99/mo (up to 5 open roles)",
+    },
+    {
+      name: "Growth",
+      price: 299,
+      features: [
+        "Everything in Starter",
+        "Up to 20 open roles",
+        "800 messages a month",
+        "Trained on your tone",
+        "Handoff to a recruiter",
+        "Priority setup",
+      ],
+      plan: "Growth — $299/mo (up to 20 open roles)",
+      featured: true,
+      badge: "Recommended",
+    },
+    {
+      name: "Scale",
+      price: 799,
+      features: [
+        "Everything in Growth",
+        "Unlimited open roles",
+        "Unlimited messages",
+        "More than one ATS",
+        "Custom compliance rules",
+        "Dedicated success manager",
+      ],
+      plan: "Scale — $799/mo (unlimited roles)",
+    },
+  ],
+};
+
+export const waitlist = {
+  headline: "Your next rejection can build your brand.",
+  body: "Launching soon.",
+  roles: ["Recruiter / TA", "Hiring Manager", "Head of Talent / People Ops", "Founder / CEO", "Other"],
+  atsOptions: ["Bamboo", "Greenhouse", "Ashby", "Other"],
+  plans: [...pricing.tiers.map((tier) => tier.plan), "Not sure yet"],
+  submit: "Join the waitlist",
+  successTitle: "You're on the list.",
+  successBody: "We'll reach out personally when Loop opens up.",
+  error: "That didn't send. Check your connection and try again.",
+};
+
+export const footer = {
+  copyright: "© 2026 Loop",
+};

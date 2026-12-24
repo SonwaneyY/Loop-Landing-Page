@@ -1,3 +1,124 @@
-@import './fonts.css';
-@import './tailwind.css';
-@import './theme.css';
+@import "tailwindcss" source(none);
+@source '../**/*.{ts,tsx}';
+
+/*
+ * Loop design tokens.
+ * Palette: warm paper, ink and the brand iris, one deep night tone for the dark
+ * folds, and an ember used only for silence. The painted artwork in
+ * src/assets (see scripts/paint-art.py) shares these colours.
+ * Type: Newsreader for display and letters, Geist for interface.
+ */
+@theme {
+  --font-serif: "Newsreader Variable", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-paper: #f6f1ea;
+  --color-sheet: #fffdfa;
+  --color-ink: #17152b;
+  --color-ink-2: #4a4660;
+  --color-ink-3: #6a6579;
+  --color-iris: #646ad0;
+  --color-iris-deep: #474dbb;
+  --color-iris-soft: #e5e2f6;
+  --color-iris-bright: #a4a9f6;
+  --color-night: #0f1026;
+  --color-night-2: #191b3b;
+  --color-mist: #f1eef8;
+  --color-haze: #9ea1c2;
+  --color-moon: #f4ead2;
+  --color-ember: #b54826;
+
+  --ease-loop: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-caret: caret 1s steps(1) infinite;
+}
+
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Moves nothing; its end advances the walkthrough. */
+@keyframes step-timer {
+  to {
+    visibility: hidden;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-iris);
+    color: #fff;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-iris);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .display {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.022em;
+    line-height: 1.02;
+  }
+
+  /* The one loading state on the site: painted areas hold this tone until the picture arrives. */
+  .painting {
+    background-color: #cfc8ee;
+  }
+
+  /* The paper sheet every product visual sits on. */
+  .sheet {
+    background: var(--color-sheet);
+    border: 1px solid color-mix(in srgb, var(--color-ink) 9%, transparent);
+    border-radius: 10px;
+    box-shadow:
+      0 1px 1px rgb(23 21 43 / 0.03),
+      0 8px 16px -6px rgb(23 21 43 / 0.06),
+      0 32px 64px -24px rgb(23 21 43 / 0.16);
+  }
+
+  .step-timer {
+    animation: step-timer linear forwards;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

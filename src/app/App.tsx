@@ -1,78 +1,40 @@
-import { useEffect } from "react";
-import { Toaster } from "sonner";
-import faviconImg from "../imports/Favicon.png";
-import { Navbar } from "./components/Navbar";
-import { HeroSection } from "./components/HeroSection";
-import { StatsSection } from "./components/StatsSection";
-import { InsightSection } from "./components/InsightSection";
-import { ProductPreviewSection } from "./components/ProductPreviewSection";
-import { HowItWorksSection } from "./components/HowItWorksSection";
-import { BentoSection } from "./components/BentoSection";
-import { BeforeAfterSection } from "./components/BeforeAfterSection";
-import { LegalComplianceSection } from "./components/LegalComplianceSection";
-import { ValueSection } from "./components/ValueSection";
-import { SocialProofSection } from "./components/SocialProofSection";
-import { ATSIntegrationSection } from "./components/ATSIntegrationSection";
-import { PricingSection } from "./components/PricingSection";
-import { WaitlistSection } from "./components/WaitlistSection";
+import { useState } from "react";
+import { MotionConfig } from "motion/react";
+import { Nav } from "./components/Nav";
+import { Hero } from "./components/Hero";
+import { Cost } from "./components/Cost";
+import { Voices } from "./components/Voices";
+import { HowItWorks } from "./components/HowItWorks";
+import { Handoff } from "./components/Handoff";
+import { Principles } from "./components/Principles";
+import { Pricing } from "./components/Pricing";
+import { Waitlist } from "./components/Waitlist";
 import { Footer } from "./components/Footer";
 
 export default function App() {
-  useEffect(() => {
-    const link: HTMLLinkElement =
-      document.querySelector("link[rel*='icon']") || document.createElement("link");
-    link.type = "image/png";
-    link.rel = "shortcut icon";
-    link.href = faviconImg;
-    document.head.appendChild(link);
+  // Choosing a plan in the pricing fold pre-fills the waitlist form.
+  const [plan, setPlan] = useState("");
 
-    const description = "AI Talent Intelligence Platform to turn rejected applicants into brand promoters";
-
-    const setMeta = (property: string, content: string, isName = false) => {
-      const attr = isName ? "name" : "property";
-      let el = document.querySelector(`meta[${attr}="${property}"]`) as HTMLMetaElement | null;
-      if (!el) {
-        el = document.createElement("meta");
-        el.setAttribute(attr, property);
-        document.head.appendChild(el);
-      }
-      el.content = content;
-    };
-
-    setMeta("description", description, true);
-    setMeta("og:description", description);
-    setMeta("og:title", "Loop — AI Recruiting Intelligence");
-    setMeta("og:type", "website");
-    setMeta("twitter:card", "summary_large_image", true);
-    setMeta("twitter:description", description, true);
-    setMeta("twitter:title", "Loop — AI Recruiting Intelligence", true);
-  }, []);
   return (
-    <div className="min-h-screen bg-slate-950">
-      <Toaster position="top-center" richColors />
-      <Navbar />
-      {/* Pattern 1+6 — Asymmetric hero + dual-tone glow */}
-      <HeroSection />
-      {/* Pattern 4 — Stat counter (count-up already implemented) */}
-      <StatsSection />
-      {/* Pattern 8 — Animated product preview (typewriter) */}
-      <ProductPreviewSection />
-      {/* Insight / ATS gap */}
-      <InsightSection />
-      {/* Pattern 2 — Sticky scroll feature walkthrough */}
-      <HowItWorksSection />
-      {/* Pattern 3 — Bento grid capability layer */}
-      <BentoSection />
-      {/* Pattern 9 — Before/after comparison */}
-      <BeforeAfterSection />
-      <LegalComplianceSection />
-      <ValueSection />
-      <SocialProofSection />
-      {/* Pattern 5 — Logo cloud / ATS trust bar */}
-      <ATSIntegrationSection />
-      <PricingSection />
-      <WaitlistSection />
+    <MotionConfig reducedMotion="user">
+      <a
+        href="#waitlist"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-paper"
+      >
+        Skip to the waitlist
+      </a>
+      <Nav />
+      <main>
+        <Hero />
+        <Cost />
+        <Voices />
+        <HowItWorks />
+        <Handoff />
+        <Principles />
+        <Pricing onChoose={setPlan} />
+        <Waitlist plan={plan} onPlanChange={setPlan} />
+      </main>
       <Footer />
-    </div>
+    </MotionConfig>
   );
 }
