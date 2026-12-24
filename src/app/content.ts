@@ -82,7 +82,7 @@ export const how = {
     {
       stage: "Setup",
       title: "Learns your voice",
-      body: "Your policies, tone and culture. It sounds like you.",
+      body: "Every message sounds like your team.",
     },
     {
       stage: "Analyze",
@@ -92,12 +92,12 @@ export const how = {
     {
       stage: "Outreach",
       title: "Writes the reply",
-      body: "Real feedback, sent and logged to your ATS.",
+      body: "Sent for you and logged to your ATS.",
     },
     {
       stage: "Converse",
       title: "Closes the thread",
-      body: "Answers replies. Calls you in only when needed.",
+      body: "Brings you in only when needed.",
     },
   ],
 };
@@ -140,11 +140,11 @@ export const principles = {
   items: [
     {
       title: "Encrypted at source",
-      body: "Notes are anonymized and encrypted first.",
+      body: "Notes are anonymized before processing.",
     },
     {
       title: "Rewritten, never forwarded",
-      body: "Your raw notes are never sent.",
+      body: "Applicants only see the finished letter.",
     },
     {
       title: "Auditable by default",
@@ -159,23 +159,33 @@ export const principles = {
 
 export const pricing = {
   headline: ["Simple pricing.", "No per-applicant fees."],
-  footnote: "Billed monthly. No contracts. Cancel anytime.",
+  footnote: "Cancel anytime.",
   cta: "Join the waitlist",
   tiers: [
     {
       name: "Starter",
       price: 99,
-      capacity: "Up to 5 open roles",
-      comms: "300 communications a month",
-      features: ["Personalized rejection emails", "ATS logging", "Reply thread management", "Email encryption"],
+      features: [
+        "Up to 5 open roles",
+        "300 messages a month",
+        "Personal rejection emails",
+        "Answers to applicant replies",
+        "Logging to your ATS",
+        "Encrypted email",
+      ],
       plan: "Starter — $99/mo (up to 5 open roles)",
     },
     {
       name: "Growth",
       price: 299,
-      capacity: "Up to 20 open roles",
-      comms: "800 communications a month",
-      features: ["Everything in Starter", "Custom AI training on your tone", "Escalation logic", "Priority onboarding"],
+      features: [
+        "Everything in Starter",
+        "Up to 20 open roles",
+        "800 messages a month",
+        "Trained on your tone",
+        "Handoff to a recruiter",
+        "Priority setup",
+      ],
       plan: "Growth — $299/mo (up to 20 open roles)",
       featured: true,
       badge: "Recommended",
@@ -183,13 +193,13 @@ export const pricing = {
     {
       name: "Scale",
       price: 799,
-      capacity: "Unlimited open roles",
-      comms: "Unlimited communications",
       features: [
         "Everything in Growth",
+        "Unlimited open roles",
+        "Unlimited messages",
+        "More than one ATS",
+        "Custom compliance rules",
         "Dedicated success manager",
-        "Custom compliance workflows",
-        "Multi-ATS support",
       ],
       plan: "Scale — $799/mo (unlimited roles)",
     },
@@ -198,7 +208,7 @@ export const pricing = {
 
 export const waitlist = {
   headline: "Your next rejection can build your brand.",
-  body: "Launching soon. Be first in line.",
+  body: "Launching soon.",
   roles: ["Recruiter / TA", "Hiring Manager", "Head of Talent / People Ops", "Founder / CEO", "Other"],
   atsOptions: ["Bamboo", "Greenhouse", "Ashby", "Other"],
   plans: [...pricing.tiers.map((tier) => tier.plan), "Not sure yet"],
@@ -209,6 +219,5 @@ export const waitlist = {
 };
 
 export const footer = {
-  tagline: "Automate the administrative, not the evaluative.",
-  copyright: "© 2026 Loop. All rights reserved.",
+  copyright: "© 2026 Loop",
 };

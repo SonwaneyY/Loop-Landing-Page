@@ -1,5 +1,5 @@
 import { pricing } from "../content";
-import { Arrow, Check, Reveal } from "./primitives";
+import { Arrow, Reveal } from "./primitives";
 
 /** Three plans on one sheet. Choosing one carries it into the waitlist form. */
 export function Pricing({ onChoose }: { onChoose: (plan: string) => void }) {
@@ -28,8 +28,8 @@ export function Pricing({ onChoose }: { onChoose: (plan: string) => void }) {
             return (
               <article
                 key={tier.name}
-                className={`flex flex-col border-t border-ink/12 p-7 first:border-t-0 sm:p-9 lg:border-t-0 lg:border-l lg:first:border-l-0 ${
-                  featured ? "bg-night text-mist" : "bg-sheet"
+                className={`group relative flex flex-col border-t border-ink/12 p-7 transition-colors duration-300 first:border-t-0 sm:p-9 lg:border-t-0 lg:border-l lg:first:border-l-0 ${
+                  featured ? "bg-night text-mist hover:bg-night-2" : "bg-sheet hover:bg-iris-soft/40"
                 }`}
               >
                 <div className="flex h-8 items-center justify-between">
@@ -48,30 +48,20 @@ export function Pricing({ onChoose }: { onChoose: (plan: string) => void }) {
                   <span className={featured ? "text-haze" : "text-ink-3"}>/ month</span>
                 </p>
 
-                <p className={`mt-5 leading-relaxed ${featured ? "text-mist" : "text-ink"}`}>
-                  {tier.capacity}
-                  <br />
-                  <span className={featured ? "text-haze" : "text-ink-2"}>{tier.comms}</span>
-                </p>
-
-                <ul
-                  className={`mt-8 flex-1 space-y-3 border-t pt-8 pb-10 text-[15px] ${featured ? "border-white/12" : "border-ink/10"}`}
-                >
+                <ul className={`mt-8 flex-1 space-y-2.5 pb-10 ${featured ? "text-mist/90" : "text-ink-2"}`}>
                   {tier.features.map((feature) => (
-                    <li key={feature} className="flex items-start gap-3">
-                      <Check className={`mt-0.5 shrink-0 ${featured ? "text-iris-bright" : "text-iris"}`} />
-                      <span className={featured ? "text-mist/90" : "text-ink-2"}>{feature}</span>
-                    </li>
+                    <li key={feature}>{feature}</li>
                   ))}
                 </ul>
 
+                {/* The link stretches over the card, so a click anywhere chooses the plan. */}
                 <a
                   href="#waitlist"
                   onClick={() => onChoose(tier.plan)}
-                  className={`group inline-flex items-center justify-between gap-2 rounded-full py-3.5 pr-5 pl-6 text-[15px] font-medium transition-colors duration-200 ${
+                  className={`after:absolute after:inset-0 inline-flex items-center justify-between gap-2 rounded-full py-3.5 pr-5 pl-6 text-[15px] font-medium transition-colors duration-200 ${
                     featured
-                      ? "bg-mist text-night hover:bg-white"
-                      : "border border-ink/15 text-ink hover:border-ink hover:bg-ink hover:text-paper"
+                      ? "bg-mist text-night group-hover:bg-white"
+                      : "border border-ink/15 text-ink group-hover:border-ink group-hover:bg-ink group-hover:text-paper"
                   }`}
                 >
                   <span>

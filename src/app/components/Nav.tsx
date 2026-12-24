@@ -8,7 +8,7 @@ export function Nav() {
         aria-label="Main"
         className="pointer-events-auto mx-auto flex h-14 max-w-[78.5rem] items-center justify-between rounded-full border border-white/50 bg-sheet/92 pr-2 pl-3 shadow-[0_8px_32px_-14px_rgb(23_21_43/0.3)] backdrop-blur-xl sm:pl-5"
       >
-        <a href="#top" className="flex items-center" aria-label="Loop, back to top">
+        <a href="#top" className="flex h-11 items-center" aria-label="Loop, back to top">
           <img src={logo} alt="Loop" width={720} height={280} className="h-8 w-auto" />
         </a>
 
@@ -17,7 +17,7 @@ export function Nav() {
             <a
               key={link.href}
               href={link.href}
-              className="hidden rounded-full px-3.5 py-2 text-sm text-ink-2 transition-colors duration-200 hover:text-ink sm:block"
+              className="hidden h-11 items-center rounded-full px-3.5 text-sm text-ink-2 transition-colors duration-200 hover:text-ink sm:flex"
             >
               {link.label}
             </a>

@@ -63,6 +63,21 @@ function useLetterStory() {
   return { mode, typed, day, select };
 }
 
+/** True once the typefaces are in, or after a second without them, so the headline never re-wraps in view. */
+function useFontsReady() {
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const show = () => setReady(true);
+    const timer = window.setTimeout(show, 1000);
+    Promise.all([document.fonts.load('1em "Newsreader Variable"'), document.fonts.load('1em "Geist Variable"')]).then(
+      show,
+      show,
+    );
+    return () => window.clearTimeout(timer);
+  }, []);
+  return ready;
+}
+
 /** A painted morning. It stays grey through the silence and floods with colour when Loop replies. */
 function Landscape({ mode }: { mode: Mode }) {
   const layer = (className: string) => (
@@ -73,7 +88,7 @@ function Landscape({ mode }: { mode: Mode }) {
   );
 
   return (
-    <div aria-hidden="true" className="absolute inset-x-0 top-0 bottom-16">
+    <div aria-hidden="true" className="painting absolute inset-x-0 top-0 bottom-16">
       {layer("brightness-[1.04] contrast-[0.86] grayscale")}
       <div
         className={`absolute inset-0 transition-[clip-path] duration-[1800ms] ease-loop motion-reduce:transition-none ${
@@ -108,7 +123,7 @@ function HeroLetter({ mode, typed, day, select }: ReturnType<typeof useLetterSto
             type="button"
             aria-pressed={mode === option.id}
             onClick={() => select(option.id)}
-            className={`relative rounded-full px-4 py-1.5 text-[13px] font-medium transition-colors duration-300 ${
+            className={`relative rounded-full px-4.5 py-2.5 text-sm font-medium transition-colors duration-300 ${
               mode === option.id ? "text-paper" : "text-ink-2 hover:text-ink"
             }`}
           >
@@ -125,12 +140,6 @@ function HeroLetter({ mode, typed, day, select }: ReturnType<typeof useLetterSto
       </div>
 
       <div className="relative">
-        {/* A second sheet underneath gives the letter some weight. */}
-        <div
-          aria-hidden="true"
-          className="sheet absolute inset-0 origin-bottom-left translate-x-2 translate-y-2 rotate-[2.2deg] opacity-70"
-        />
-
         <div className="sheet relative overflow-hidden">
           <div className="relative px-6 pt-7 pb-6 sm:px-9 sm:pt-9">
             <LetterBody
@@ -181,6 +190,7 @@ function HeroLetter({ mode, typed, day, select }: ReturnType<typeof useLetterSto
 export function Hero() {
   const reduced = useReducedMotion();
   const story = useLetterStory();
+  const ready = useFontsReady();
 
   return (
     <section id="top" className="relative isolate overflow-hidden bg-night">
@@ -189,7 +199,9 @@ export function Hero() {
           <Landscape mode={story.mode} />
         </div>
 
-        <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col px-6 pt-24 pb-8 sm:px-8 sm:pt-28">
+        <div
+          className={`mx-auto flex w-full max-w-7xl flex-1 flex-col px-6 pt-24 pb-8 sm:px-8 sm:pt-28 ${ready ? "" : "invisible"}`}
+        >
           <div className="grid flex-1 items-center gap-10 lg:grid-cols-12 lg:gap-8">
             <div className="lg:col-span-7">
               <h1 aria-label={hero.headline} className="display max-w-[11em] text-[clamp(2.75rem,5.6vw,5.25rem)]">
@@ -202,7 +214,7 @@ export function Hero() {
                     <motion.span
                       className="inline-block"
                       initial={reduced ? false : { y: "115%" }}
-                      animate={{ y: 0 }}
+                      animate={{ y: ready ? 0 : "115%" }}
                       transition={{ duration: 0.95, ease: EASE, delay: 0.15 + i * 0.055 }}
                     >
                       {word}

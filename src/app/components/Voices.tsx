@@ -25,7 +25,7 @@ export function Voices() {
             aria-live="polite"
             className="flex items-center gap-5 lg:col-span-4 lg:flex-col lg:items-start lg:gap-7"
           >
-            <span className="relative block size-24 shrink-0 overflow-hidden rounded-full sm:size-32 lg:size-60">
+            <span className="painting relative block size-24 shrink-0 overflow-hidden rounded-full sm:size-32 lg:size-60">
               {PORTRAITS.map((portrait, i) => (
                 <motion.img
                   key={portrait}

@@ -81,7 +81,7 @@ export function HowItWorks() {
                   aria-controls="step-panel"
                   tabIndex={selected ? 0 : -1}
                   onClick={() => choose(i)}
-                  className="group relative py-2 text-left lg:py-3.5"
+                  className="group relative py-3 text-left lg:pt-2 lg:pb-5"
                 >
                   {/* Nothing to see: this times the step, and pauses with the pointer or off screen. */}
                   {selected && autoplay && (
@@ -112,19 +112,14 @@ export function HowItWorks() {
                     >
                       {item.title}
                     </span>
-                    <AnimatePresence initial={false}>
-                      {selected && (
-                        <motion.span
-                          className="block overflow-hidden"
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: "auto", opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.5, ease: EASE }}
-                        >
-                          <span className="block max-w-[26rem] pt-2.5 leading-relaxed text-ink-2">{item.body}</span>
-                        </motion.span>
-                      )}
-                    </AnimatePresence>
+                    {/* Always takes its space, so the titles never move. */}
+                    <span
+                      className={`mt-1.5 block max-w-[26rem] leading-relaxed text-ink-2 transition-opacity duration-500 ${
+                        selected ? "opacity-100" : "opacity-0"
+                      }`}
+                    >
+                      {item.body}
+                    </span>
                   </span>
                 </button>
               );
@@ -141,7 +136,7 @@ export function HowItWorks() {
           onPointerLeave={() => setHovering(false)}
           className="lg:col-span-7"
         >
-          <div className="relative isolate flex min-h-[34rem] items-center justify-center overflow-hidden rounded-2xl bg-paper px-4 py-6 sm:min-h-[32rem] sm:px-8 lg:h-full lg:min-h-[38rem]">
+          <div className="relative isolate flex min-h-[34rem] items-center justify-center painting overflow-hidden rounded-2xl px-4 py-6 sm:min-h-[32rem] sm:px-8 lg:h-full lg:min-h-[38rem]">
             {/* The painting from the first fold, seen close. */}
             <img
               src={dawn}
@@ -165,7 +160,7 @@ export function HowItWorks() {
           </div>
 
           {/* On small screens the step copy sits under the stage. */}
-          <div className="mt-6 lg:hidden">
+          <div className="mt-6 min-h-24 lg:hidden">
             <p className="font-serif text-2xl tracking-[-0.015em]">{step.title}</p>
             <p className="mt-2 leading-relaxed text-ink-2">{step.body}</p>
           </div>

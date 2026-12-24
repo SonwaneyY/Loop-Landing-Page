@@ -96,6 +96,11 @@
     line-height: 1.02;
   }
 
+  /* The one loading state on the site: painted areas hold this tone until the picture arrives. */
+  .painting {
+    background-color: #cfc8ee;
+  }
+
   /* The paper sheet every product visual sits on. */
   .sheet {
     background: var(--color-sheet);

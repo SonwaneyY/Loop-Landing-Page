@@ -1,5 +1,5 @@
 import { useRef, useState, type FormEvent, type ReactNode } from "react";
-import { AnimatePresence, motion, useInView } from "motion/react";
+import { motion, useInView } from "motion/react";
 import night from "../../assets/night.webp";
 import { WAITLIST_ENDPOINT, waitlist } from "../content";
 import { Arrow, EASE, Ring, StatusRing, useRingProgress } from "./primitives";
@@ -133,10 +133,10 @@ export function Waitlist({ plan, onPlanChange }: { plan: string; onPlanChange: (
         </div>
 
         <div className="rounded-3xl border border-white/12 bg-night/70 p-6 backdrop-blur-md sm:p-10 lg:col-span-6 lg:col-start-7">
-          <AnimatePresence mode="wait" initial={false}>
-            {status === "sent" ? (
+          {/* Both states share one cell, so the page keeps its height when the form is sent. */}
+          <div className="grid items-center *:col-start-1 *:row-start-1">
+            {status === "sent" && (
               <motion.div
-                key="sent"
                 role="status"
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -146,108 +146,99 @@ export function Waitlist({ plan, onPlanChange }: { plan: string; onPlanChange: (
                 <p className="display mt-6 text-[2.75rem]">{waitlist.successTitle}</p>
                 <p className="mt-4 max-w-sm text-lg leading-relaxed text-haze">{waitlist.successBody}</p>
               </motion.div>
-            ) : (
-              <motion.form
-                key="form"
-                onSubmit={submit}
-                className="space-y-7"
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.3 }}
-              >
-                <div className="grid gap-7 sm:grid-cols-2">
-                  <Field id="name" label="Full name">
-                    <input
-                      id="name"
-                      name="name"
-                      type="text"
-                      autoComplete="name"
-                      required
-                      value={name}
-                      onChange={(event) => setName(event.target.value)}
-                      placeholder="Jordan Marsh"
-                      className={fieldClass}
-                    />
-                  </Field>
-                  <Field id="email" label="Work email">
-                    <input
-                      id="email"
-                      name="email"
-                      type="email"
-                      autoComplete="email"
-                      required
-                      value={email}
-                      onChange={(event) => setEmail(event.target.value)}
-                      placeholder="jordan@company.com"
-                      className={fieldClass}
-                    />
-                  </Field>
-                </div>
-
-                <Field id="role" label="Your role">
-                  <Select
-                    id="role"
-                    value={role}
-                    onChange={setRole}
-                    options={waitlist.roles}
-                    placeholder="Select a role"
+            )}
+            <form onSubmit={submit} className={`space-y-7 ${status === "sent" ? "invisible" : ""}`}>
+              <div className="grid gap-7 sm:grid-cols-2">
+                <Field id="name" label="Full name">
+                  <input
+                    id="name"
+                    name="name"
+                    type="text"
+                    autoComplete="name"
                     required
+                    value={name}
+                    onChange={(event) => setName(event.target.value)}
+                    placeholder="Jordan Marsh"
+                    className={fieldClass}
                   />
                 </Field>
+                <Field id="email" label="Work email">
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    autoComplete="email"
+                    required
+                    value={email}
+                    onChange={(event) => setEmail(event.target.value)}
+                    placeholder="jordan@company.com"
+                    className={fieldClass}
+                  />
+                </Field>
+              </div>
 
-                <div className="grid gap-7 sm:grid-cols-2">
-                  <Field id="ats" label="Current ATS" optional>
-                    <Select
-                      id="ats"
-                      value={ats}
-                      onChange={setAts}
-                      options={waitlist.atsOptions}
-                      placeholder="Select an ATS"
-                    />
-                  </Field>
-                  <Field id="plan" label="Plan" optional>
-                    <Select
-                      id="plan"
-                      value={plan}
-                      onChange={onPlanChange}
-                      options={waitlist.plans}
-                      placeholder="Select a plan"
-                    />
-                  </Field>
-                </div>
+              <Field id="role" label="Your role">
+                <Select
+                  id="role"
+                  value={role}
+                  onChange={setRole}
+                  options={waitlist.roles}
+                  placeholder="Select a role"
+                  required
+                />
+              </Field>
 
-                {ats === "Other" && (
-                  <Field id="atsOther" label="Which ATS?" optional>
-                    <input
-                      id="atsOther"
-                      name="atsOther"
-                      type="text"
-                      value={atsOther}
-                      onChange={(event) => setAtsOther(event.target.value)}
-                      placeholder="Name of your ATS"
-                      className={fieldClass}
-                    />
-                  </Field>
-                )}
+              <div className="grid gap-7 sm:grid-cols-2">
+                <Field id="ats" label="Current ATS" optional>
+                  <Select
+                    id="ats"
+                    value={ats}
+                    onChange={setAts}
+                    options={waitlist.atsOptions}
+                    placeholder="Select an ATS"
+                  />
+                </Field>
+                <Field id="plan" label="Plan" optional>
+                  <Select
+                    id="plan"
+                    value={plan}
+                    onChange={onPlanChange}
+                    options={waitlist.plans}
+                    placeholder="Select a plan"
+                  />
+                </Field>
+              </div>
 
-                <div className="pt-3">
-                  <button
-                    type="submit"
-                    disabled={status === "sending"}
-                    className="group flex w-full items-center justify-between rounded-full bg-mist py-4 pr-6 pl-7 font-medium text-night transition-colors duration-200 hover:bg-white disabled:opacity-60"
-                  >
-                    {status === "sending" ? "Sending" : waitlist.submit}
-                    <Arrow className="transition-transform duration-300 ease-loop group-hover:translate-x-1" />
-                  </button>
+              {ats === "Other" && (
+                <Field id="atsOther" label="Which ATS?" optional>
+                  <input
+                    id="atsOther"
+                    name="atsOther"
+                    type="text"
+                    value={atsOther}
+                    onChange={(event) => setAtsOther(event.target.value)}
+                    placeholder="Name of your ATS"
+                    className={fieldClass}
+                  />
+                </Field>
+              )}
 
-                  {status === "error" && (
-                    <p role="alert" className="mt-4 text-sm text-[#f0a48e]">
-                      {waitlist.error}
-                    </p>
-                  )}
-                </div>
-              </motion.form>
-            )}
-          </AnimatePresence>
+              <div className="pt-3">
+                <button
+                  type="submit"
+                  disabled={status === "sending"}
+                  className="group flex w-full items-center justify-between rounded-full bg-mist py-4 pr-6 pl-7 font-medium text-night transition-colors duration-200 hover:bg-white disabled:opacity-60"
+                >
+                  {status === "sending" ? "Sending" : waitlist.submit}
+                  <Arrow className="transition-transform duration-300 ease-loop group-hover:translate-x-1" />
+                </button>
+
+                <p role="alert" className="mt-4 min-h-[2lh] text-sm text-[#f0a48e] sm:min-h-[1lh]">
+                  {status === "error" && waitlist.error}
+                </p>
+              </div>
+            </form>
+          </div>
         </div>
       </div>
     </section>

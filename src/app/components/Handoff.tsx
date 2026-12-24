@@ -31,7 +31,7 @@ export function Handoff() {
             <div
               key={side.owner}
               className={`relative isolate flex flex-col justify-between gap-10 overflow-hidden p-7 sm:p-10 lg:min-h-[25rem] lg:p-12 ${
-                s === 0 ? "bg-sheet" : ""
+                s === 0 ? "bg-sheet" : "painting"
               }`}
             >
               {s === 1 && (
